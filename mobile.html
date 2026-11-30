@@ -705,6 +705,25 @@ mark{background:none;color:var(--pt);padding:0}
 .tabs-h button{letter-spacing:-.05em;padding-left:2px;padding-right:2px}.tabs-h button.on::before{margin-right:3px}
 @media (prefers-reduced-motion:reduce){.tabs-h button.on,.tabs-h button.on::before,.tabs-h button.on::after{animation:none}}
 
+/* 주간반 속성과정 강조: 탭 위 딱지 + 큰 띠 + 교육 기간 옆 표시 */
+.tabs-h{padding-top:16px}
+.tabs-h button .fastbadge{position:absolute;top:-15px;right:-8px;z-index:2;padding:5px 11px;border-radius:999px;background:var(--pt);color:#fff;font:900 13px/1.2 var(--sans);font-style:normal;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 6px 12px -5px rgba(90,30,15,.7);animation:fastwig 2.6s ease-in-out infinite}
+@keyframes fastwig{0%,72%,100%{transform:none}78%{transform:rotate(-6deg) scale(1.1)}86%{transform:rotate(4deg) scale(1.1)}93%{transform:rotate(-2deg)}}
+.fastban{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin:0 0 26px;padding:20px 30px;border-radius:18px;background:var(--pt);color:#fff8ee;box-shadow:0 16px 30px -18px rgba(110,40,20,.75)}
+.fastban .fk{padding:7px 14px;border-radius:999px;background:#fff3d6;color:var(--pt);font:900 15px var(--sans);white-space:nowrap}
+.fastban strong{font:900 36px/1.1 var(--sans);letter-spacing:-.04em;white-space:nowrap}
+.fastban strong i{font-style:normal;font-size:64px;color:#ffe08a;margin-right:2px;vertical-align:-4px}
+.fastban .fp{margin-left:auto;font:700 18px var(--sans);white-space:nowrap}
+.dtable .fasttag{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;background:var(--pt);color:#fff;font:800 14px var(--sans);font-style:normal;white-space:nowrap;vertical-align:2px}
+@media (prefers-reduced-motion:reduce){.tabs-h button .fastbadge{animation:none}}
+
+  .tabs-h{padding-top:13px}.tabs-h button .fastbadge{top:-12px;right:-4px;font-size:10.5px;padding:4px 8px}
+  .fastban{gap:6px 10px;margin:0 0 16px;padding:13px 14px;border-radius:14px}
+  .fastban .fk{font-size:11.5px;padding:5px 10px}.fastban strong{font-size:23px}.fastban strong i{font-size:40px;vertical-align:-3px}
+  .fastban .fp{margin-left:0;width:100%;font-size:13px}
+  .dtable .fasttag{margin-left:6px;font-size:11px;padding:2px 8px;vertical-align:1px}
+
+
 /* 지원 혜택 — 회색으로 작게 쓰인 글자 키우기 */
 .sub-h small{font-size:17px}
 .pbox .row{font-size:17px}.pbox .pay span{font-size:15px}.pbox small.t{font-size:15.5px}
@@ -1334,22 +1353,31 @@ DATA.plans[1].support = '3,000,000원';
 /* 지원 혜택 · 등록 절차 문구 정리 */
 DATA.plans.forEach(p => { p.extra = p.extra.filter(e => e[0] !== '수강 중 근로 시'); });
 { const gr = S.guideRest; S.guideRest = () => gr().replace('노동청 상담 · 카드 신청', '카드발급'); }
-/* 개강안내: 훈련 시간표 업로드 파일(주간반 111.xlsx · 야간반 222.xlsx) 기준 — 개강·종강일, 이론/현장실습 구간, 수업 시간 */
+/* 개강안내: 훈련 시간표 기준 — 주간 '시수표(27.1.4 ~ 27.9.7).xlsx', 야간 '야간시간 (27.1.4 ~ 28.3.8).xlsx'
+   이론 마치는 시간은 시간표보다 20분 빼서 표시(요청 사항). fast = 속성과정 강조 문구 */
 DATA.intakes = [
-  { key: 'day', name: '주간반', label: '12. 14 (월)', start: '2026. 12. 14', end: '2027. 9. 3', seats: 30, exam: '2027년 9월 둘째 주 토요일 (예정)',
-    time: '<b>평일 이론 09:30 ~ 17:20</b><br>현장실습 09:00 ~ 17:30 (토요일 일부 포함)<small>개강일(12. 14)은 11:30 시작</small>',
-    phases: [['이론', '2026-12-14', '2027-01-12'], ['현장실습', '2027-01-14', '2027-05-25'], ['이론', '2027-05-26', '2027-09-03']] },
-  { key: 'night', name: '야간반', label: '12. 16 (수)', start: '2026. 12. 16', end: '2028. 3. 8', seats: 30, exam: '2028년 3월 둘째 주 토요일 (예정)',
-    time: '<b>평일 이론 18:30 ~ 22:10</b><br>평일 현장실습 18:30 ~ 22:30<br>토요일 이론 13:00 ~ 19:50 · 현장실습 09:00 ~ 17:30',
-    phases: [['이론', '2026-12-16', '2027-05-28'], ['현장실습', '2027-06-01', '2027-12-30'], ['이론', '2028-01-03', '2028-03-08']] }
+  { key: 'day', name: '주간반', label: '1. 4 (월)', start: '2027. 1. 4', end: '2027. 9. 7', seats: 30, exam: '2027년 9월 둘째 주 토요일 (예정)',
+    fast: { months: 8, path: '1월 개강 → 9월 수료' },
+    time: '<b>평일 이론 09:30 ~ 17:20</b><br>현장실습 09:00 ~ 17:30<small>토요일 수업 일부 포함 · 1. 4(월)은 입학식·OT</small>',
+    phases: [['이론', '2027-01-04', '2027-01-15'], ['현장실습', '2027-01-18', '2027-03-12'], ['이론', '2027-03-15', '2027-04-23'], ['현장실습', '2027-04-26', '2027-07-02'], ['이론', '2027-07-05', '2027-09-07']] },
+  { key: 'night', name: '야간반', label: '1. 4 (월)', start: '2027. 1. 4', end: '2028. 3. 8', seats: 30, exam: '2028년 3월 둘째 주 토요일 (예정)',
+    time: '<b>평일 이론 18:40 ~ 22:20</b><br>평일 현장실습 18:40 ~ 22:40<br>토요일 이론 13:00 ~ 20:50<br>토요일 현장실습 09:00 ~ 17:10',
+    phases: [['이론', '2027-01-04', '2027-05-29'], ['현장실습', '2027-06-01', '2027-12-30'], ['이론', '2028-01-03', '2028-03-08']] }
 ];
+/* 모집요강 제목 연도 + 탭 버튼의 '8개월 속성' 딱지 */
+{ const g = S.guide; S.guide = (...a) => {
+  let h = g(...a).replace('2026 <b>모집요강', '2027 <b>모집요강');
+  DATA.intakes.filter(i => i.fast).forEach(i => { h = h.replace(`data-tab="${i.key}">${i.name} · ${i.label} 개강</button>`, `data-tab="${i.key}">${i.name} · ${i.label} 개강<em class="fastbadge">⚡ ${i.fast.months}개월 속성</em></button>`); });
+  return h;
+}; }
 (function () {
   const f2 = (a, b) => { const A = a.split('-'), B = b.split('-'); return `${A[0]}.${+A[1]}.${+A[2]} ~ ${A[0] === B[0] ? '' : B[0] + '.'}${+B[1]}.${+B[2]}`; };
   S.dayTable = i => {
     const ms = d => new Date(d).getTime(), span = p => ms(p[2]) - ms(p[1]) + 864e5;
     const bar = i.phases.map(p => `<i class="${p[0] === '이론' ? 't' : 'p'}" style="flex:${span(p)}"></i>`).join('');
     const list = i.phases.map(p => `<li class="${p[0] === '이론' ? 't' : 'p'}"><b>${p[0]}</b><span>${f2(p[1], p[2])}</span></li>`).join('');
-    return `<div class="datebig" data-numlit><span>${i.label}</span><small>${i.name} 개강</small></div><dl class="dtable"><div><dt>교육 기간</dt><dd><b>${i.start} ~ ${i.end}</b></dd></div><div class="dsch"><dt>교육 일정</dt><dd><div class="sbar">${bar}</div><ul class="sph">${list}</ul></dd></div><div><dt>수업 시간</dt><dd class="dtm">${i.time}</dd></div><div><dt>모집 인원</dt><dd><b>${i.seats}명</b> · 접수중</dd></div><div><dt>국가시험</dt><dd><b>${i.exam}</b></dd></div><div><dt>등록 자격</dt><dd><b>고졸 이상 · 동등학력자</b> (고용지원센터 대상자 또는 일반 희망자)</dd></div></dl>`;
+    const fast = i.fast ? `<div class="fastban"><span class="fk">${i.name} 속성과정</span><strong><i>${i.fast.months}</i>개월 완성</strong><span class="fp">${i.fast.path}</span></div>` : '';
+    return `${fast}<div class="datebig" data-numlit><span>${i.label}</span><small>${i.name} 개강</small></div><dl class="dtable"><div><dt>교육 기간</dt><dd><b>${i.start} ~ ${i.end}</b>${i.fast ? `<em class="fasttag">${i.fast.months}개월 속성</em>` : ''}</dd></div><div class="dsch"><dt>교육 일정</dt><dd><div class="sbar">${bar}</div><ul class="sph">${list}</ul></dd></div><div><dt>수업 시간</dt><dd class="dtm">${i.time}</dd></div><div><dt>모집 인원</dt><dd><b>${i.seats}명</b> · 접수중</dd></div><div><dt>국가시험</dt><dd><b>${i.exam}</b></dd></div><div><dt>등록 자격</dt><dd><b>고졸 이상 · 동등학력자</b> (고용지원센터 대상자 또는 일반 희망자)</dd></div></dl>`;
   };
 })();
 const mapSection = () => `<section class="sec chap" id="map" data-bgfx style="--tint:var(--pt-s)"><div class="w">${chead('08', 'CHAPTER 08 · LOCATION', '낙동대로 <b>436, 2층</b>')}
