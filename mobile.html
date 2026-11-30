@@ -860,6 +860,25 @@ mark{background:none;color:var(--pt);padding:0}
 @media (prefers-reduced-motion:reduce){.sc.on .hl{animation:none}}
 .spn{gap:22px!important}
 
+/* 개강반 바로가기 (왼쪽 아래에 항상 떠 있는 알약 버튼) — PC 는 두 줄, 모바일은 한 줄 */
+.qk{position:fixed;left:10px;bottom:18px;z-index:75;display:grid;gap:12px;justify-items:start;font-family:var(--sans);letter-spacing:-.03em;line-height:1.2}
+.qk a{position:relative;display:flex;align-items:center;gap:10px;height:68px;padding:0 18px 0 8px;border-radius:99px;background:#2f4a3a;color:#fff;font-size:17.5px;font-weight:800;white-space:nowrap;box-shadow:0 14px 28px -10px rgba(20,30,20,.75),inset 0 0 0 1.5px rgba(255,255,255,.25);transition:transform .25s cubic-bezier(.2,1.7,.4,1);-webkit-tap-highlight-color:transparent}
+.qk a:hover{transform:translateX(5px) scale(1.06)}
+.qk a.k-night{background:#27334f}
+.qk i{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#fff3d0;color:#e08a1e}.qk .k-night i{color:#4a5a8c}.qk i svg{display:block;width:26px;height:26px}
+.qk b{display:block;font-size:20px;font-weight:900;color:#ffd970}
+.qk u{display:none;text-decoration:none}
+.qk em{position:absolute;right:-14px;top:-12px;padding:4px 10px;border-radius:99px;background:#c8381f;font-size:13px;font-weight:900;font-style:normal;box-shadow:0 4px 10px -4px rgba(90,20,10,.8);animation:qkwig 2.8s ease-in-out infinite}
+@keyframes qkwig{0%,72%,100%{transform:none}78%{transform:rotate(-7deg) scale(1.12)}86%{transform:rotate(5deg) scale(1.12)}}
+
+  .qk{left:9px;bottom:calc(12px + env(safe-area-inset-bottom,0px));gap:10px}
+  .qk a{height:48px;gap:8px;padding:0 13px 0 6px;font-size:15px}.qk i{width:36px;height:36px}.qk i svg{width:21px;height:21px}
+  .qk b{display:inline;font-size:16px}.qk u{display:inline;font-size:20px;opacity:.8;margin-top:-3px}
+  .qk em{font-size:11.5px;padding:3px 8px;right:-12px;top:-11px}
+  .ftr .ftr-note{padding-bottom:118px}
+
+@media (prefers-reduced-motion:reduce){.qk em{animation:none}}
+
 </style></head>
 <body>
 <div id="app"></div>
@@ -1643,6 +1662,29 @@ if (/[?&]nohdr/.test(location.search)) document.documentElement.classList.add("n
   addEventListener('resize', lay); lay(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay); auto();
 })();
 FX.init(); S.init();
+/* 개강반 바로가기: 왼쪽 아래에 항상 떠 있는 알약 버튼. 날짜는 위의 DATA.intakes 에서 가져옴 */
+(function () {
+  const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2.2v2.6M12 19.2v2.6M2.2 12h2.6M19.2 12h2.6M5.1 5.1l1.8 1.8M17.1 17.1l1.8 1.8M18.9 5.1l-1.8 1.8M6.9 17.1l-1.8 1.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 019.4 3.5a8.6 8.6 0 1011.1 11.1z" fill="currentColor"/></svg>';
+  const box = document.createElement('nav');
+  box.className = 'qk'; box.setAttribute('aria-label', '개강반 바로가기');
+  box.innerHTML = DATA.intakes.map(i => {
+    const p = i.start.split('.').map(s => s.trim()), day = `${+p[1]}월 ${+p[2]}일`;
+    return `<a href="#guide" class="k-${i.key}" data-go="${i.key}" aria-label="${day} ${i.name} 개강 안내로 이동"><i>${i.key === 'day' ? SUN : MOON}</i><span><b>${day}</b> ${i.name}</span><u>›</u>${i.fast ? `<em>${i.fast.months}개월 속성</em>` : ''}</a>`;
+  }).join('');
+  document.body.appendChild(box);
+  /* 누르면 모집요강의 해당 반 탭을 열고 그 자리로 이동 */
+  box.addEventListener('click', e => {
+    const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault();
+    const tab = $(`#guide [data-tab="${a.dataset.go}"]`), t = $('#guide [data-tabs]'), h = $('.hdr');
+    if (tab) tab.click();
+    if (!t) return;
+    t.classList.add('in', 'done');
+    const gap = () => t.getBoundingClientRect().top - (h ? h.offsetHeight : 60) - 30;
+    const go = () => scrollTo({ top: scrollY + gap(), behavior: 'smooth' });
+    go(); setTimeout(() => { if (Math.abs(gap()) > 10) go(); }, 900);
+  });
+})();
 /* 리뉴얼 팝업: 열리면 폭죽이 팡팡 터지고 색종이가 쏟아져요. (?nopop 이면 안 뜸 · ?popup 이면 '오늘 하루 보지 않기'여도 뜸) */
 (function () {
   if (/[?&]nopop/.test(location.search)) return;
