@@ -724,6 +724,11 @@ mark{background:none;color:var(--pt);padding:0}
 @media (prefers-reduced-motion:reduce){.sc.on .hl{animation:none}}
 .spn{gap:22px!important}
 
+/* 지원 혜택 27년 ↔ 26년 전환 버튼 · 기준 안내 */
+.yrbtn{margin-left:12px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.6);color:var(--muted);font:700 12.5px var(--sans);letter-spacing:-.02em;cursor:pointer;vertical-align:2px;white-space:nowrap;transition:background .2s,color .2s}
+.yrbtn:hover{background:#fff;color:var(--main)}
+.yrnote{margin-top:10px;font:500 13px/1.6 var(--sans);color:var(--muted)}
+
 /* 개강반 바로가기 (왼쪽 아래에 항상 떠 있는 알약 버튼) — PC 는 두 줄, 모바일은 한 줄 */
 .qk{position:fixed;left:10px;bottom:calc(18px + var(--lift,0px));transition:bottom .2s ease-out;z-index:75;display:grid;gap:12px;justify-items:start;font-family:var(--sans);letter-spacing:-.03em;line-height:1.2}
 .qk a{position:relative;display:flex;align-items:center;gap:10px;height:68px;padding:0 18px 0 8px;border-radius:99px;background:#2f4a3a;color:#fff;font-size:17.5px;font-weight:800;white-space:nowrap;box-shadow:0 14px 28px -10px rgba(20,30,20,.75),inset 0 0 0 1.5px rgba(255,255,255,.25);transition:transform .25s cubic-bezier(.2,1.7,.4,1);-webkit-tap-highlight-color:transparent}
@@ -1409,9 +1414,20 @@ DATA.docs = DATA.docs.filter(d => d !== '입학원서');
 DATA.free = DATA.free.map(f => f === '이론 보강 무료 30시간' ? '이론 보강 <b class="hl30">30시간 무료</b> 제공' : f);
 DATA.free = DATA.free.map(f => '<span>' + f + '</span>');
 DATA.plans[1].support = '3,000,000원';
+/* 지원 혜택 금액: 기본은 2027년(1월 개강) 기준, 작은 버튼으로 2026년 기준을 볼 수 있어요.
+   2027년 금액 출처: 고용24 '간호조무사 자격 취득과정'(2027-01-04 개강) 정부승인 훈련비 3,116,000원 · 본인부담 내일배움카드 779,000원 / 국취1유형 116,000원.
+   ※ 고용24 안내: 다음 해 과정은 12월 확정 전까지 본인부담액이 실제와 다르게 보일 수 있어요. 훈련 장려금·구직수당 등은 26년과 같게 두었어요(바뀌면 아래 extra 를 고치세요). */
+DATA.plans26 = JSON.parse(JSON.stringify(DATA.plans));
+DATA.plans27 = JSON.parse(JSON.stringify(DATA.plans));
+DATA.plans27[0].support = '2,337,000원'; DATA.plans27[0].pay = '779,000원';
+DATA.plans27[1].support = '3,000,000원'; DATA.plans27[1].pay = '116,000원';
+DATA.plans = DATA.plans27;
+DATA.planNote = { 27: '※ 고용24 2027년 1월 개강 과정 기준입니다. 12월 확정 전에는 일부 금액이 바뀔 수 있어요.', 26: '※ 2026년 12월 개강 과정 기준입니다.' };
 /* 지원 혜택 · 등록 절차 문구 정리 */
 DATA.plans.forEach(p => { p.extra = p.extra.filter(e => e[0] !== '수강 중 근로 시'); });
-{ const gr = S.guideRest; S.guideRest = () => gr().replace('노동청 상담 · 카드 신청', '카드발급'); }
+{ const gr = S.guideRest; S.guideRest = () => gr().replace('노동청 상담 · 카드 신청', '카드발급')
+  .replace('<small>수강료 + 훈련장려금 + 수당 (26년 기준)</small>', '<small><span data-yr-label>수강료 + 훈련장려금 + 수당 (27년 기준)</span><button type="button" class="yrbtn" data-yr="27">26년 기준 보기</button></small>')
+  .replace('<div class="plan-out" data-plan-out></div>', '<div class="plan-out" data-plan-out></div><p class="yrnote" data-yr-note>' + DATA.planNote[27] + '</p>'); }
 /* 개강안내: 훈련 시간표 기준 — 주간 '시수표(27.1.4 ~ 27.9.7).xlsx', 야간 '야간시간 (27.1.4 ~ 28.3.8).xlsx'
    이론 마치는 시간은 시간표보다 20분 빼서 표시(요청 사항). fast = 속성과정 강조 문구 */
 DATA.intakes = [
@@ -1532,6 +1548,15 @@ if (/[?&]nohdr/.test(location.search)) document.documentElement.classList.add("n
   addEventListener('resize', lay); lay(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay); auto();
 })();
 FX.init(); S.init();
+/* 지원 혜택: 27년 ↔ 26년 기준 전환 (작은 버튼) */
+$$('[data-yr]').forEach(btn => btn.addEventListener('click', () => {
+  const to = btn.dataset.yr === '27' ? 26 : 27, box = btn.closest('.w') || document;
+  DATA.plans = to === 26 ? DATA.plans26 : DATA.plans27;
+  btn.dataset.yr = String(to); btn.textContent = to === 26 ? '27년 기준 보기' : '26년 기준 보기';
+  const lb = $('[data-yr-label]', box); if (lb) lb.textContent = '수강료 + 훈련장려금 + 수당 (' + to + '년 기준)';
+  const nt = $('[data-yr-note]', box); if (nt) nt.textContent = DATA.planNote[to];
+  const on = $('[data-plans-seg] button.on', box); if (on) on.click();
+}));
 /* 개강반 바로가기: 왼쪽 아래에 항상 떠 있는 알약 버튼. 날짜는 위의 DATA.intakes 에서 가져옴 */
 (function () {
   const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2.2v2.6M12 19.2v2.6M2.2 12h2.6M19.2 12h2.6M5.1 5.1l1.8 1.8M17.1 17.1l1.8 1.8M18.9 5.1l-1.8 1.8M6.9 17.1l-1.8 1.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
