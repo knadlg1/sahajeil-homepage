@@ -1595,8 +1595,7 @@ const BASE = [
   { art: 'consult', t: '취업 연계상담', s: '취업담당자와 함께 연결해요', v: null },
   { art: 'recommend', t: '취업 추천받기', s: '빠른 취업 지원', v: null },
   { art: 'app', t: '전용 앱 무료 제공', s: '출결 · 시간표를 한곳에서', v: null },
-  { art: 'desk', t: '개별 책상', s: '내 자리에서 집중해서', v: null },
-  { art: 'stand', t: '독서대', s: '편한 자세로 공부해요', v: null },
+  { art: 'desk', t: '개별 책상 및 독서대', s: '내 자리에서 편하게 집중해서', v: null, img: 'img/benefit/desk.jpg', pos: '50% 38%' },
   { art: 'cbt', t: 'CBT 상시 활용', s: '실전 시험 대비 연습', v: null },
   /* 휴식 공간 — img: 사진, plan: 설치 도면, pos: 사진 중심(둥근 칸에 맞춰 자를 때) */
   { art: 'kanu', t: '카누 바리스타 커피머신', s: '캡슐커피를 직접 내려 마셔요', v: null, img: 'img/benefit/coffee.jpg', plan: 'img/benefit/coffee_plan.jpg', pos: '50% 60%' },
@@ -1621,9 +1620,9 @@ const chip = (b, showV) => showV !== false && b.v ? `<span class="v">약 <b>${wo
 /* 사진에 붙이는 '이미지 예시' 딱지 — 실제 학원 사진으로 바꾸면 false */
 const SAMPLE_TAG = true;
 /* 사진이 있는 항목(커피머신·안마의자·홈바)을 맨 앞에 */
-const ORD = [...BASE.filter(b => b.img), ...BASE.filter(b => !b.img)];
+const ORD = [...BASE.filter(b => b.img && b.plan), ...BASE.filter(b => b.img && !b.plan), ...BASE.filter(b => !b.img)];
 const face = (b, i, tint) => b.img
-  ? `<div class="face photo" data-lb="${i}"><img src="${b.img}" alt="${b.t}" loading="lazy"${b.pos ? ` style="object-position:${b.pos}"` : ''}>${SAMPLE_TAG ? '<i class="stag">이미지 예시</i>' : ''}<span class="hint">크게 · 도면 보기</span></div>`
+  ? `<div class="face photo" data-lb="${i}"><img src="${b.img}" alt="${b.t}" loading="lazy"${b.pos ? ` style="object-position:${b.pos}"` : ''}>${SAMPLE_TAG ? '<i class="stag">이미지 예시</i>' : ''}<span class="hint">${b.plan ? '크게 · 도면 보기' : '크게 보기'}</span></div>`
   : `<div class="face t${tint % 5}"><span class="ico">${ART[b.art]}</span></div>`;
 const card = (b, i, pick) => `<li class="bn5-card">${pick ? '' : `<span class="no">${String(i + 1).padStart(2, '0')}</span>`}${face(b, i, i + (pick ? 2 : 0))}<div class="tx"><h5>${b.t}</h5>${b.s ? `<p>${b.s}</p>` : ''}${chip(b, !pick)}</div></li>`;
 const arrows = id => `<div class="bn5-arr" data-r="${id}"><button type="button" data-d="-1" aria-label="이전">‹</button><button type="button" data-d="1" aria-label="다음">›</button></div>`;
