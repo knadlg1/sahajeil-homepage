@@ -828,10 +828,15 @@ mark{background:none;color:var(--pt);padding:0}
 .bn5-card .face.split{background:#fff}
 .bn5-card .face.split img.s1{object-fit:contain;clip-path:polygon(62% 0,100% 0,100% 100%,38% 100%)}
 .bn5-card .face.split .slash{position:absolute;inset:0;z-index:2;background:#fff;clip-path:polygon(60.6% 0,63.4% 0,39.4% 100%,36.6% 100%);pointer-events:none}
-.bn5-card .face.apps{display:flex;align-items:center;justify-content:center;gap:16px}.bn5-card .face.apps::before{display:none}
-.bn5-card .face .ap{position:relative;z-index:1;display:grid;justify-items:center;gap:8px;width:36%}
-.bn5-card .face .ap img{position:static;width:100%;height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 6px 14px rgba(47,74,58,.22)}
-.bn5-card .face .ap em{font:800 13px/1.2 var(--sans);font-style:normal;color:var(--main-d)}
+.bn5-card .face.apps{container-type:inline-size;display:flex;align-items:center;justify-content:center}.bn5-card .face.apps::before{display:none}
+.bn5-card .face .ph{position:relative;z-index:1;width:40cqw;aspect-ratio:9/18;padding:1.7cqw;border-radius:6.5cqw;background:linear-gradient(160deg,#3a4640,#171d19);box-shadow:0 2.4cqw 5cqw -1cqw rgba(30,40,32,.55),inset 0 0 0 .45cqw rgba(255,255,255,.18);transform:rotate(-4deg) scale(1.14)}
+.bn5-card .face .ph .nt{position:absolute;left:50%;top:2.6cqw;width:10cqw;height:2.6cqw;margin-left:-5cqw;border-radius:99px;background:#0e1310;z-index:2}
+.bn5-card .face .scr{height:100%;border-radius:5cqw;overflow:hidden;background:linear-gradient(180deg,#cfe0c9,#f3e7c6);padding:8cqw 2.4cqw 3cqw;display:flex;flex-direction:column}
+.bn5-card .face .clk{position:absolute;left:5.5cqw;top:3.5cqw;font:800 2.5cqw/1 var(--sans);color:#fff;z-index:2;text-shadow:0 0 .8cqw rgba(0,0,0,.4)}
+.bn5-card .face .gr{display:grid;grid-template-columns:1fr;gap:3.4cqw;justify-items:center;align-content:center;flex:1}
+.bn5-card .face .ap{display:grid;justify-items:center;gap:.9cqw;width:100%}
+.bn5-card .face .ap img{position:static;width:23cqw;height:23cqw;border-radius:5.4cqw;box-shadow:0 1.2cqw 2.4cqw rgba(30,50,35,.32)}
+.bn5-card .face .ap em{font:800 3.3cqw/1.1 var(--sans);font-style:normal;color:#2a3a2f;white-space:nowrap}
 .bn5-lb .im.two{grid-auto-flow:column;gap:8px}.bn5-lb .im.two img{max-width:100%;max-height:70vh;min-width:0}
 /* 준비 중: 회색 처리 */
 .bn5-pickbox.soon{filter:grayscale(1);opacity:.62;background:#e3e1da;border-color:#b9b6ab}
@@ -1476,7 +1481,7 @@ const PICK_READY = false;
 const PICK_VALUE = null;
 const PICK = [
   { art: 'shoes', t: '간호화', s: '' },
-  { art: 'coffee', t: '카누 캡슐커피', s: '20개', img: 'img/benefit/capsule.jpg', fit: 'contain', bg: '#f3dcdc' },
+  { art: 'coffee', t: '카누 캡슐커피', s: '20개', img: 'img/benefit/capsule.jpg', fit: 'contain', bg: '#ecebe8' },
   { art: 'blanket', t: '무릎담요', s: '', img: 'img/benefit/blanket.jpg', pos: '45% 50%' },
   { art: 'cushion', t: '방석', s: '', img: 'img/benefit/cushion.jpg', pos: '50% 55%' },
   { art: 'scissors', t: '실습가위', s: '' }
@@ -1496,7 +1501,7 @@ const face = (b, key, tint) => b.imgs
   : b.img
   ? `<div class="face photo" data-lb="${key}"${b.bg ? ` style="background:${b.bg}"` : ''}><img src="${b.img}" alt="${b.t}" loading="lazy"${b.pos || b.fit ? ` style="${b.pos ? `object-position:${b.pos};` : ''}${b.fit ? `object-fit:${b.fit}` : ''}"` : ''}>${sizeTag(b)}<span class="hint">${b.plan ? '크게 · 도면 보기' : '크게 보기'}</span></div>`
   : b.apps
-  ? `<div class="face t${tint % 5} apps"><span class="ap"><img src="${C.icons.here}" alt="Here 앱"><em>Here</em></span><span class="ap"><img src="${C.icons.dino}" alt="공룡달력 앱"><em>공룡달력</em></span></div>`
+  ? `<div class="face t${tint % 5} apps"><div class="ph" aria-label="스마트폰 화면의 전용 앱 두 개"><i class="nt"></i><div class="scr"><span class="clk">9:41</span><div class="gr"><span class="ap"><img src="${C.icons.here}" alt="Here 앱"><em>Here</em></span><span class="ap"><img src="${C.icons.dino}" alt="공룡달력 앱"><em>공룡달력</em></span></div></div></div></div>`
   : `<div class="face t${tint % 5}"><span class="ico">${ART[b.art]}</span></div>`;
 const card = (b, i, pick) => `<li class="bn5-card">${pick ? '' : `<span class="no">${String(i + 1).padStart(2, '0')}</span>`}${face(b, (pick ? 'p' : 'b') + i, i + (pick ? 2 : 0))}<div class="tx"><h5>${b.t}</h5>${b.s ? `<p>${b.s}</p>` : ''}${chip(b, !pick)}</div></li>`;
 const arrows = id => `<div class="bn5-arr" data-r="${id}"><button type="button" data-d="-1" aria-label="이전">‹</button><button type="button" data-d="1" aria-label="다음">›</button></div>`;
