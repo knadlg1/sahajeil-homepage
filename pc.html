@@ -814,6 +814,11 @@ mark{background:none;color:var(--pt);padding:0}
 .bn5-pk{flex:none;display:grid;place-items:center;align-content:center;width:112px;height:112px;border-radius:50%;background:var(--pt);color:#fff;transform:rotate(-6deg);box-shadow:0 14px 26px -14px rgba(168,72,47,.7),inset 0 0 0 4px rgba(255,255,255,.28)}
 .bn5-pk small{font:700 13px var(--sans);opacity:.92}.bn5-pk b{font:900 36px/1.05 var(--sans);letter-spacing:-.06em}
 .bn5-note{margin-top:14px;text-align:center;font:500 14px/1.6 var(--sans);color:var(--muted);word-break:keep-all}
+/* 준비 중: 회색 처리 */
+.bn5-pickbox.soon{filter:grayscale(1);opacity:.62;background:#e3e1da;border-color:#b9b6ab}
+.bn5-pickbox.soon .pill,.bn5-pickbox.soon .bn5-pk{background:#8d8a80;box-shadow:none}
+.bn5-pickbox.soon .bn5-top h4 b{color:#6f6c63}
+.bn5-soon{display:inline-block;margin-left:8px;padding:5px 14px;border-radius:99px;background:#fff;border:1.5px solid #8d8a80;color:#55524a;font:900 14px/1.3 var(--sans);letter-spacing:-.02em}
 /* 사진 · 도면 크게 보기 */
 .bn5-lb{position:fixed;inset:0;z-index:200;background:rgba(20,28,22,.82);display:none;align-items:center;justify-content:center;padding:18px}
 .bn5-lb.on{display:flex}
@@ -1433,6 +1438,8 @@ const BASE = [
 ];
 /* 선택 제공 — 이 중 PICK_N 가지를 골라서 */
 const PICK_N = 3;
+/* 선택 제공이 준비되면 true 로 바꾸세요. false 인 동안은 회색 '준비 중' 으로 보여요 */
+const PICK_READY = false;
 /* 선택 제공은 항목별이 아니라 '택 3 하면 약 ○○원 상당' 한 줄만. 금액을 알면 숫자만 넣으세요(원). 비워 두면 숨겨져요 */
 const PICK_VALUE = null;
 const PICK = [
@@ -1496,7 +1503,7 @@ return {
 <div class="bn5">
   <div class="bn5-blk rv"><div class="bn5-top"><div class="bn5-ttl"><span class="pill">기본 제공</span><h4>등록하면 <b>모든 수강생</b>에게 드려요</h4></div>${sum}${arrows('bn5r1')}</div>
     <ul class="bn5-rail" id="bn5r1">${ORD.map((b, i) => card(b, i, false)).join('')}</ul><div class="bn5-prog"><i></i></div></div>
-  <div class="bn5-pickbox rv"><div class="bn5-top"><div class="bn5-ttl"><span class="pill">선택 제공</span><h4>${PICK.length}가지 중 <b>${PICK_N}가지</b>를 골라 가세요</h4></div><div class="bn5-pkw"><div class="bn5-pk"><small>${PICK.length}가지 중</small><b>택 ${PICK_N}</b></div>${arrows('bn5r2')}</div></div>
+  <div class="bn5-pickbox rv${PICK_READY ? '' : ' soon'}"><div class="bn5-top"><div class="bn5-ttl"><span class="pill">선택 제공</span>${PICK_READY ? '' : '<span class="bn5-soon">준비 중</span>'}<h4>${PICK.length}가지 중 <b>${PICK_N}가지</b>를 골라 가세요</h4></div><div class="bn5-pkw"><div class="bn5-pk"><small>${PICK.length}가지 중</small><b>택 ${PICK_N}</b></div>${arrows('bn5r2')}</div></div>
     ${PICK_VALUE ? `<div class="bn5-sum pk"><small>${PICK_N}가지를 고르면</small><strong>약 <b>${won(PICK_VALUE)}</b> 상당</strong></div>` : ''}
     <ul class="bn5-rail" id="bn5r2">${PICK.map((b, i) => card(b, i, true)).join('')}</ul></div>
   <p class="bn5-note">※ 사진·도면은 이해를 돕기 위한 예시 이미지입니다.</p>
