@@ -196,7 +196,7 @@ mark{background:none;color:var(--pt);padding:0}
 /* 공간 투어: 가로로 넘기는 사진 */
 .tour .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
 .tour-track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(24px,calc((100vw - 1132px)/2)) 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tour-track::-webkit-scrollbar{display:none}
-.tcard{flex:0 0 min(520px,78vw);scroll-snap-align:start;position:relative}.tcard .photo{aspect-ratio:4/5;border-radius:6px}.tcard .no{position:absolute;left:18px;top:12px;z-index:3;font:900 64px/1 var(--sans);letter-spacing:-.06em;color:#fff;text-shadow:0 2px 14px rgba(40,24,10,.4)}
+.tcard{flex:0 0 min(620px,78vw);scroll-snap-align:start;position:relative}.tcard .photo{aspect-ratio:4/3;border-radius:6px}.tcard .no{position:absolute;left:18px;top:12px;z-index:3;font:900 64px/1 var(--sans);letter-spacing:-.06em;color:#fff;text-shadow:0 2px 14px rgba(40,24,10,.4)}
 .tcard figcaption{font:700 16px var(--sans);margin-top:14px}.tcard:nth-child(even){margin-top:46px}
 .tour-ctl{display:flex;gap:10px;margin-top:10px}.tour-ctl .cbtn{background:var(--main);color:#fff}
 
@@ -754,6 +754,9 @@ mark{background:none;color:var(--pt);padding:0}
 .qsh-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none;padding:10px 12px 12px;border-top:1px solid var(--line)}.qsh-cta .btn{justify-content:center;padding-left:8px;padding-right:8px;font-size:14px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.qk em,.qsh-card{animation:none}}
 
+/* PC 첫 화면: 초록 영역을 좁혀서 사진이 넓게 보이게 */
+@media (min-width:821px){.poster{grid-template-columns:minmax(440px,34%) 1fr}.pl{padding-right:clamp(16px,1.4vw,28px)}}
+
 </style></head>
 <body>
 <div id="app"></div>
@@ -767,8 +770,9 @@ const DATA = {
   tel: '051-207-2556', telHref: 'tel:0512072556', kakao: 'https://open.kakao.com/o/suMJ6Sqd',
   addr: '부산시 사하구 낙동대로 436 2층 사하제일간호학원',
   photos: [
-    { src: '', cap: '새 단장한 강의실' }, { src: '', cap: '편안한 휴게 라운지' }, { src: '', cap: '상담 공간' },
-    { src: '', cap: '실습실' }, { src: '', cap: '학원 입구' }
+    /* 사진은 vsrc/img/space/ 에 넣고 여기에 적어요. pos 는 첫 화면에서 잘릴 때 남길 부분(가로% 세로%) */
+    { src: 'img/space/entrance.jpg', cap: '학원 입구', pos: '28% 30%' }, { src: 'img/space/classroom.jpg', cap: '강의실 101', pos: '40% 50%' }, { src: 'img/space/classroom2.jpg', cap: '강의실 201', pos: '45% 55%' }, { src: 'img/space/consult.jpg', cap: '상담 공간', pos: '50% 62%' },
+    { src: 'img/space/lab.jpg', cap: '실습실', pos: '30% 30%' }, { src: 'img/space/hall.jpg', cap: '강의실 201 입구', pos: '62% 30%' }
   ],
   rates: { 2023: null, 2024: null, 2025: null, 2026: null },
   national: { 2023: 72.9, 2024: 74.3, 2025: 78.9, 2026: 78.8 },
@@ -935,7 +939,7 @@ const FX = {
   bgslides() {
     $$('[data-bgslides]').forEach(box => {
       const P = DATA.photos, css = u => `url('${String(u).replace(/'/g, '%27')}')`;
-      box.innerHTML = P.map(p => p.src ? `<div class="bgs"><div class="bl" style="background-image:${css(p.src)}"></div><div class="sh2" style="background-image:${css(p.src)}"></div></div>` : `<div class="bgs ph"><div class="bl"></div><div class="sh2"></div></div>`).join('');
+      box.innerHTML = P.map(p => p.src ? `<div class="bgs"><div class="bl" style="background-image:${css(p.src)}"></div><div class="sh2" style="background-image:${css(p.src)};background-position:${p.pos || 'center'}"></div></div>` : `<div class="bgs ph"><div class="bl"></div><div class="sh2"></div></div>`).join('');
       const sl = $$('.bgs', box), root = box.closest('[data-gal]') || document, dots = $('[data-dots]', root), cap = $('[data-cap]', root); let cur = 0, timer;
       if (dots) dots.innerHTML = P.map((p, i) => `<button data-i="${i}" aria-label="${esc(p.cap)}"></button>`).join('');
       const go = n => { cur = (n + P.length) % P.length; sl.forEach((s, i) => s.classList.toggle('on', i === cur)); if (dots) $$('button', dots).forEach((d, i) => d.classList.toggle('on', i === cur)); if (cap) cap.textContent = P[cur].cap; };
@@ -1661,7 +1665,7 @@ $$('[data-yr]').forEach(btn => btn.addEventListener('click', () => {
   }, 500);
 })();
 /* 인테리어 공사 안내: 인테리어 사진 자리(첫 화면 · 공간 둘러보기) 위에 손글씨로 '인테리어 중' — 공사가 끝나면 false 로 */
-const INTERIOR_NOTICE = true;
+const INTERIOR_NOTICE = false;
 if (INTERIOR_NOTICE) {
   const mk = (cls, sub) => { const d = document.createElement('div'); d.className = 'intr ' + cls; d.setAttribute('aria-label', '인테리어 공사 중'); d.innerHTML = `<b>인테리어 중</b><i class="ul"></i><small>${sub}</small>`; return d; };
   const pr = $('.poster .pr'); if (pr) pr.appendChild(mk('intr-lg', 'NOW UNDER INTERIOR · 더 아늑하게 단장하고 있어요'));
