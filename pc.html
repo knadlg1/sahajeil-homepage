@@ -1469,9 +1469,9 @@ const BASE = [
   { art: 'desk', t: '개별 책상 및 독서대', s: '내 자리에서 편하게 집중해서', v: null, img: 'img/benefit/desk.jpg', pos: '50% 38%' },
   { art: 'cbt', t: 'CBT 상시 활용', s: '실전 시험 대비 연습', v: null },
   /* 휴식 공간 — img: 사진, plan: 설치 도면, pos: 사진 중심(둥근 칸에 맞춰 자를 때) */
-  { art: 'kanu', t: '카누 바리스타 커피머신', s: '캡슐커피를 직접 내려 마셔요', v: null, img: 'img/benefit/coffee.jpg', plan: 'img/benefit/coffee_plan.jpg', pos: '50% 60%' },
-  { art: 'massage', t: '안마의자 휴식 공간', s: '쉬는 시간엔 편하게 쉬세요', v: null, img: 'img/benefit/chair.jpg', plan: 'img/benefit/chair_plan.jpg', pos: '65% 55%' },
-  { art: 'homebar', t: '홈바', s: '커피 · 간식을 즐기는 코너', v: null, img: 'img/benefit/bar.jpg', plan: 'img/benefit/bar_plan.jpg', pos: '30% 62%' }
+  { art: 'kanu', t: '카누 커피머신 비치', s: '캡슐커피를 직접 내려 마실 수 있어요', v: null, img: 'img/benefit/coffee.jpg', plan: 'img/benefit/coffee_plan.jpg', pos: '50% 60%' },
+  { art: 'massage', t: '안마의자 상시 사용 가능', s: '쉬는 시간엔 편하게 쉬세요', v: null, img: 'img/benefit/chair.jpg', plan: 'img/benefit/chair_plan.jpg', pos: '65% 55%' },
+  { art: 'homebar', t: '홈바 상시 이용 가능', s: '커피 · 간식을 즐기는 코너', v: null, img: 'img/benefit/bar.jpg', plan: 'img/benefit/bar_plan.jpg', pos: '30% 62%' }
 ];
 /* 선택 제공 — 이 중 PICK_N 가지를 골라서 */
 const PICK_N = 3;
@@ -1544,7 +1544,7 @@ return {
     const docs = `<div class="rv"><h3 class="sub-h" style="margin-top:50px">제출 서류</h3><ul class="bn5-docs" style="--n:${Math.max(1, DATA.docs.length)}">${DATA.docs.map((d, i) => `<li><em>${i + 1}</em><span>${d}</span></li>`).join('')}</ul></div>`;
     return docs + `<h3 class="sub-h rv">수강생 혜택<small>기본 제공 ${BASE.length}가지 + 선택 제공 ${PICK_N}가지</small></h3>
 <div class="bn5">
-  <div class="bn5-blk rv"><div class="bn5-top"><div class="bn5-ttl"><span class="pill">기본 제공</span><h4>등록하면 <b>모든 수강생</b>에게 드려요</h4></div>${sum}${arrows('bn5r1')}</div>
+  <div class="bn5-blk rv"><div class="bn5-top"><div class="bn5-ttl"><span class="pill">기본 제공</span><h4>기본적으로 <b>제공받는 혜택</b></h4></div>${sum}${arrows('bn5r1')}</div>
     <ul class="bn5-rail" id="bn5r1">${ORD.map((b, i) => card(b, i, false)).join('')}</ul><div class="bn5-prog"><i></i></div></div>
   <div class="bn5-pickbox rv${PICK_READY ? '' : ' soon'}"><div class="bn5-top"><div class="bn5-ttl"><span class="pill">선택 제공</span>${PICK_READY ? '' : '<span class="bn5-soon">준비 중</span>'}<h4>${PICK.length}가지 중 <b>${PICK_N}가지</b>를 골라 가세요</h4></div><div class="bn5-pkw"><div class="bn5-pk"><small>${PICK.length}가지 중</small><b>택 ${PICK_N}</b></div>${arrows('bn5r2')}</div></div>
     ${PICK_VALUE ? `<div class="bn5-sum pk"><small>${PICK_N}가지를 고르면</small><strong>약 <b>${won(PICK_VALUE)}</b> 상당</strong></div>` : ''}
