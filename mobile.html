@@ -895,6 +895,24 @@ mark{background:none;color:var(--pt);padding:0}
 .qsh-body .fastban{margin-bottom:10px}.qsh-body .dtable{margin-top:8px}
 .qsh-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none;padding:10px 12px 12px;border-top:1px solid var(--line)}.qsh-cta .btn{justify-content:center;padding-left:8px;padding-right:8px;font-size:14px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.qk em,.qsh-card{animation:none}}
+/* 3월반(주 4일반): 메인(1월 주간반)을 가리지 않도록 알약을 작게, 안내 띠는 초록(속성과정의 빨강과 구분) */
+.fastban.alt{background:var(--main);box-shadow:0 16px 30px -18px rgba(30,50,38,.75)}
+.fastban.alt .fk{color:var(--main)}
+.dtable .fasttag.alt{background:var(--main)}
+.qk a.sm{height:46px;gap:8px;padding:0 16px 0 6px;font-size:15px;background:#7d5f27}
+.qk a.sm i{width:34px;height:34px;color:#7d5f27}.qk a.sm i svg{width:20px;height:20px}
+.qk a.sm b{font-size:16px;color:#ffe9b0}
+
+  .qk{gap:8px}
+  .qk a.sm{height:38px;gap:6px;padding:0 11px 0 5px;font-size:13px}
+  .qk a.sm i{width:28px;height:28px}.qk a.sm i svg{width:17px;height:17px}
+  .qk a.sm b{font-size:13.5px}.qk a.sm u{font-size:17px}
+  .fastban.alt .fp{margin-left:0}
+  /* 탭이 3개가 되어 휴대폰 한 줄에 들어가도록 글자만 조금 줄임 */
+  .tabs-h button{font-size:10.5px;letter-spacing:-.07em;min-width:0}.tabs-h button.on::before{display:none}
+  .tabs-h button .fastbadge{font-size:10px;padding:3px 7px}
+  .ftr .ftr-note{padding-bottom:160px}
+
 
 /* PC 첫 화면: 초록 영역을 좁혀서 사진이 넓게 보이게 */
 
@@ -905,69 +923,77 @@ mark{background:none;color:var(--pt);padding:0}
 .bn5-docs li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font:800 19px/1.35 var(--sans);letter-spacing:-.03em}
 .bn5-docs em{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--main);color:#fff;font:800 15px var(--sans);font-style:normal}
 
-/* 혜택 두 묶음 */
-.bn5{display:grid;gap:22px;margin-top:6px}
-.bn5-grp{border-radius:28px;padding:30px 32px 34px}
-.bn5-grp.base{background:var(--card);border:1px solid var(--line)}
-.bn5-grp.pick{background:var(--acc-s);border:2px dashed color-mix(in srgb,var(--acc) 75%,transparent)}
-.bn5-top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:26px}
+/* 혜택 두 묶음 — 가로 스와이프 */
+.bn5{margin-top:6px}
 .bn5 .pill{display:inline-block;padding:6px 16px;border-radius:99px;background:var(--main);color:#fff;font:900 15px/1.3 var(--sans);letter-spacing:-.02em}
-.bn5 .pick .pill{background:var(--pt)}
+.bn5-pickbox .pill{background:var(--pt)}
+.bn5-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
 .bn5-top h4{margin:12px 0 0;font:900 clamp(22px,2.3vw,30px)/1.35 var(--sans);letter-spacing:-.045em;word-break:keep-all}
 .bn5-top h4 b{color:var(--pt);font-weight:900}
-
-/* 기본 제공 합계 */
-.bn5-sum{flex:none;text-align:right;padding:14px 24px;border-radius:20px;background:var(--main);color:#f5efe0}
+.bn5-arr{display:flex;gap:8px;flex:none}
+.bn5-arr button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--main);background:#fff;color:var(--main);font:900 22px var(--sans);cursor:pointer;line-height:1;padding:0}
+.bn5-arr button:disabled{opacity:.3;cursor:default}
+.bn5-rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:none;scroll-behavior:smooth;cursor:grab}
+.bn5-rail::-webkit-scrollbar{display:none}
+.bn5-card{flex:0 0 calc((100% - 14px * 4) / 4.5);scroll-snap-align:start;position:relative;background:#fffdf6;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;user-select:none}
+.bn5-card .face{position:relative;aspect-ratio:4/4.4;display:grid;place-items:center;overflow:hidden}
+.bn5-card .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.bn5-card .face .ico{position:relative;width:50%;aspect-ratio:1;display:block}
+.bn5-card .face .ico svg{display:block;width:100%;height:100%}
+.bn5-card .face::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.5)}
+.bn5-card .face.photo::before{display:none}.bn5-card .face.photo{cursor:zoom-in}
+.bn5 .t0{background:#dfe6d4}.bn5 .t1{background:#f0e2c3}.bn5 .t2{background:#f2dcd0}.bn5 .t3{background:#d9e4ea}.bn5 .t4{background:#ece0cf}
+.bn5-card .no{position:absolute;left:12px;top:12px;z-index:3;font:900 13px var(--sans);color:var(--main-d);background:rgba(255,255,255,.85);border-radius:99px;padding:2px 10px}
+.bn5-card .stag{position:absolute;right:10px;top:10px;z-index:3;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.88);color:var(--ink2);font:700 11px/1.4 var(--sans);font-style:normal}
+.bn5-card .hint{position:absolute;right:10px;bottom:10px;z-index:3;border-radius:99px;padding:4px 11px;background:rgba(255,255,255,.92);font:800 12px var(--sans);color:var(--main-d)}
+.bn5-card .tx{padding:14px 14px 16px;display:flex;flex-direction:column;flex:1}
+.bn5-card h5{font:900 18px/1.3 var(--sans);letter-spacing:-.04em;word-break:keep-all}
+.bn5-card p{margin-top:4px;font:500 14px/1.45 var(--sans);color:var(--ink2);word-break:keep-all}
+.bn5-card .v{margin-top:10px;align-self:flex-start;display:inline-block;padding:5px 13px;border-radius:99px;background:var(--acc-s);color:var(--main-d);font:700 14px/1.3 var(--sans);letter-spacing:-.02em;white-space:nowrap}
+.bn5-card .v b{color:var(--pt);font-weight:900}.bn5-card .v.tag{background:var(--main);color:#fff}
+.bn5-prog{height:4px;border-radius:4px;background:var(--line);margin:2px 2px 0;overflow:hidden}.bn5-prog i{display:block;height:100%;width:30%;background:var(--main);border-radius:4px;transition:width .15s,margin .15s}
+/* 합계 · 택 3 */
+.bn5-sum{flex:none;text-align:right;padding:12px 22px;border-radius:20px;background:var(--main);color:#f5efe0;margin-left:auto}
 .bn5-sum small{display:block;font:600 14px var(--sans);opacity:.8}
 .bn5-sum strong{display:block;margin-top:2px;font:700 18px var(--sans);letter-spacing:-.03em}
-.bn5-sum strong b{font:900 34px/1.15 var(--sans);letter-spacing:-.05em;color:var(--y,#f2c75c)}
-.bn5-sum.empty{background:transparent;color:var(--main);border:2px dashed color-mix(in srgb,var(--main) 45%,transparent)}
-.bn5-sum.empty strong b{color:var(--pt)}
-
-/* 선택 제공 '택 3' */
+.bn5-sum strong b{font:900 34px/1.15 var(--sans);letter-spacing:-.05em;color:#f2c75c}
+.bn5-sum.pk{margin:0 0 16px;text-align:center;background:var(--pt);color:#fff}.bn5-sum.pk strong b{color:#fff3c9}
+.bn5-pickbox{margin-top:26px;background:var(--acc-s);border:2px dashed color-mix(in srgb,var(--acc) 75%,transparent);border-radius:28px;padding:26px 26px 14px}
+.bn5-pickbox .bn5-card{flex-basis:calc((100% - 14px * 3) / 3.6)}
+.bn5-pickbox .bn5-card .face{aspect-ratio:4/3}
+.bn5-pickbox .bn5-card .face::after{content:"";position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--pt) 60%,#fff);background:#fff}
+.bn5-pkw{display:flex;align-items:center;gap:14px}
 .bn5-pk{flex:none;display:grid;place-items:center;align-content:center;width:112px;height:112px;border-radius:50%;background:var(--pt);color:#fff;transform:rotate(-6deg);box-shadow:0 14px 26px -14px rgba(168,72,47,.7),inset 0 0 0 4px rgba(255,255,255,.28)}
-.bn5-pk small{font:700 13px var(--sans);opacity:.92}
-.bn5-pk b{font:900 36px/1.05 var(--sans);letter-spacing:-.06em}
-
-/* 카드 목록: 줄마다 가운데 정렬 (개수가 홀수여도 마지막 줄이 가운데로) */
-.bn5-list{--g:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g)}
-.bn5-card{width:calc((100% - var(--g) * (var(--n) - 1)) / var(--n));display:flex;flex-direction:column;align-items:center;text-align:center;background:#fffdf6;border:1px solid var(--line);border-radius:22px;padding:20px 12px 16px;box-sizing:border-box}
-.bn5 .pick .bn5-card{border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
-.bn5-card .pic{display:grid;place-items:center;width:90px;height:90px;border-radius:50%;background:var(--main-s);flex:none;overflow:hidden}
-.bn5 .pick .bn5-card .pic{background:#fbefd2}
-.bn5-card .pic svg{width:62px;height:62px}.bn5-card .pic img{width:100%;height:100%;object-fit:cover}
-.bn5-card h5{margin:13px 0 0;font:900 19px/1.3 var(--sans);letter-spacing:-.04em;word-break:keep-all}
-.bn5-card p{margin:5px 0 0;font:500 14.5px/1.45 var(--sans);color:var(--ink2);word-break:keep-all}
-.bn5-card .tx{flex:1;margin-bottom:14px}
-.bn5-card .v{display:inline-block;margin-top:auto;padding:5px 13px;border-radius:99px;background:var(--acc-s);color:var(--main-d);font:700 14px/1.3 var(--sans);letter-spacing:-.02em;white-space:nowrap}
-.bn5 .pick .bn5-card .v{background:#fbefd2}
-.bn5-card .v b{color:var(--pt);font-weight:900}
-.bn5-card .v.tag{background:var(--main);color:#fff}
-.bn5-sum.pk{margin:-6px 0 20px;text-align:center;background:var(--pt);color:#fff}.bn5-sum.pk strong b{color:#fff3c9}
-.bn5-sum .blank{display:inline-block;width:78px;height:30px;margin:0 4px -5px;border-bottom:3px dashed var(--pt)}
-@media (hover:hover) and (pointer:fine){.bn5-card{transition:transform .25s,box-shadow .25s}.bn5-card:hover{transform:translateY(-5px);box-shadow:0 18px 30px -20px rgba(31,42,34,.5)}.bn5-card:hover .pic svg{transform:scale(1.08)}.bn5-card .pic svg{transition:transform .3s}}
+.bn5-pk small{font:700 13px var(--sans);opacity:.92}.bn5-pk b{font:900 36px/1.05 var(--sans);letter-spacing:-.06em}
+.bn5-note{margin-top:14px;text-align:center;font:500 14px/1.6 var(--sans);color:var(--muted);word-break:keep-all}
+/* 사진 · 도면 크게 보기 */
+.bn5-lb{position:fixed;inset:0;z-index:200;background:rgba(20,28,22,.82);display:none;align-items:center;justify-content:center;padding:18px}
+.bn5-lb.on{display:flex}
+.bn5-lb .in{width:min(980px,100%);max-height:100%;background:var(--card);border-radius:22px;padding:16px;display:grid;gap:12px}
+.bn5-lb .tp{display:flex;align-items:center;gap:10px}.bn5-lb h5{font:900 20px var(--sans);letter-spacing:-.03em;margin-right:auto}
+.bn5-lb .tp button{border:1.5px solid var(--main);background:#fff;color:var(--main);border-radius:99px;padding:6px 14px;font:800 14px var(--sans);cursor:pointer}
+.bn5-lb .tp button.on{background:var(--main);color:#fff}.bn5-lb .tp .x{width:36px;height:36px;padding:0;font-size:20px;line-height:1}
+.bn5-lb .im{display:grid;place-items:center;background:#fff;border-radius:14px;overflow:hidden}.bn5-lb .im img{display:block;max-width:100%;max-height:70vh;object-fit:contain}
 
 
-  .bn5-sum.pk{margin:0 4px 12px}
   .bn5-docs{gap:6px}
   .bn5-docs li{flex-direction:column;justify-content:center;gap:5px;padding:10px 4px;border-radius:12px;font-size:12px;text-align:center;word-break:keep-all}
   .bn5-docs em{width:20px;height:20px;font-size:11px}
-  .bn5{gap:12px;margin-top:2px}
-  .bn5-grp{border-radius:20px;padding:16px 10px 14px}
-  .bn5-top{flex-direction:column;align-items:stretch;gap:12px;margin-bottom:14px;padding:0 4px}
+  .bn5{margin-top:2px}
   .bn5 .pill{font-size:12px;padding:4px 12px}
-  .bn5-top h4{margin-top:8px;font-size:17px}
-  .bn5-sum{text-align:center;padding:9px 12px;border-radius:14px}
-  .bn5-sum small{font-size:11px}.bn5-sum strong{font-size:13px}.bn5-sum strong b{font-size:24px}
-  .bn5-grp.pick .bn5-top{flex-direction:row;align-items:center;justify-content:space-between}
+  .bn5-top{flex-wrap:wrap;align-items:center;margin-bottom:10px;gap:10px}.bn5-top h4{margin-top:8px;font-size:17px}
+  .bn5-arr button{width:36px;height:36px;font-size:18px}
+  .bn5-rail{gap:10px;margin:0 -14px;padding:4px 14px 12px;scroll-padding-left:14px}
+  .bn5-card{flex-basis:64%;border-radius:16px}.bn5-card .face{aspect-ratio:4/3.6}.bn5-card h5{font-size:15px}.bn5-card p{font-size:12px}.bn5-card .tx{padding:10px 11px 12px}
+  .bn5-card .no{font-size:11px;left:8px;top:8px}.bn5-card .hint{font-size:10.5px;padding:3px 9px}.bn5-card .stag{right:8px;top:8px;font-size:10px}
+  .bn5-card .v{padding:3px 8px;font-size:10.5px}
+  .bn5-sum{padding:8px 14px;border-radius:14px;margin-left:0;text-align:left;order:3;width:100%}.bn5-sum small{font-size:11px}.bn5-sum strong{font-size:13px}.bn5-sum strong b{font-size:24px}
+  .bn5-sum.pk{width:auto;text-align:center;margin:0 0 10px}
+  .bn5-pickbox{border-radius:20px;padding:16px 0 8px 14px;margin-top:20px}.bn5-pickbox .bn5-top{padding-right:14px}.bn5-pickbox .bn5-rail{margin:0;padding-left:0}
+  .bn5-pickbox .bn5-card{flex-basis:52%}.bn5-pickbox .bn5-card .face::after{width:20px;height:20px;right:8px;top:8px}
   .bn5-pk{width:74px;height:74px;box-shadow:0 8px 16px -10px rgba(168,72,47,.7),inset 0 0 0 3px rgba(255,255,255,.28)}.bn5-pk small{font-size:10px}.bn5-pk b{font-size:24px}
-  .bn5-list{--g:8px}
-  .bn5-list{--n:2!important}
-  .bn5-card{border-radius:16px;padding:12px 6px 11px}
-  .bn5-card .pic{width:58px;height:58px}.bn5-card .pic svg{width:40px;height:40px}
-  .bn5-card h5{margin-top:8px;font-size:13px}
-  .bn5-card p{margin-top:3px;font-size:10.5px;line-height:1.4}
-  .bn5-card .tx{margin-bottom:9px}.bn5-card .v{padding:3px 8px;font-size:10.5px}.bn5-sum .blank{width:46px;height:20px;margin-bottom:-3px}
+  .bn5-note{font-size:11px}
+  .bn5-lb h5{font-size:15px}.bn5-lb .tp button{padding:5px 11px;font-size:12px}
 
 
 </style></head>
@@ -1552,6 +1578,13 @@ const ART = {
   scissors: ic(`<path d="M20 43L56 7" stroke="#aebdb4" stroke-width="6" stroke-linecap="round"/><path d="M42 47L12 6" stroke="#c9d3cc" stroke-width="6" stroke-linecap="round"/><path d="M20 43L56 7M42 47L12 6" stroke="${P.ink}" stroke-width="1.2" stroke-linecap="round" opacity=".35"/><circle cx="15" cy="50" r="8.5" fill="none" stroke="${P.r}" stroke-width="5"/><circle cx="47" cy="52" r="8" fill="none" stroke="${P.r}" stroke-width="5"/><circle cx="32" cy="29" r="3.4" fill="${P.ink}"/>`)
 };
 
+/* 휴식 공간 그림 (사진이 없을 때 쓰는 대체 그림) */
+Object.assign(ART, {
+  kanu: ic(`<rect x="14" y="7" width="34" height="14" rx="4" fill="${P.gd}"/><rect x="26" y="21" width="22" height="27" rx="3" fill="${P.g}"/><rect x="46" y="9" width="6" height="22" rx="2" fill="${P.sg}"/><rect x="8" y="46" width="34" height="6" rx="2" fill="${P.ink}"/><rect x="12" y="31" width="12" height="15" rx="3" fill="${P.cr}" stroke="${P.g}" stroke-width="2"/><rect x="13.5" y="36" width="9" height="9" rx="2" fill="#6b4a2b"/><rect x="45" y="38" width="15" height="17" rx="3" fill="${P.sd}" stroke="${P.a}" stroke-width="2"/>${[[49,44,P.r],[55,44,P.bl],[52,50,P.y]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="3" fill="${c}"/>`).join('')}<text x="37" y="17" text-anchor="middle" font-size="7" font-weight="900" fill="${P.cr}">KANU</text>`),
+  massage: ic(`<path d="M36 6Q52 6 52 24L48 40H22Q12 40 12 31Q12 25 22 25H29Q31 11 36 6z" fill="#eadfc8" stroke="${P.g}" stroke-width="2.5" stroke-linejoin="round"/><rect x="33" y="5" width="14" height="8" rx="4" fill="${P.cr}" stroke="${P.g}" stroke-width="2"/><path d="M26 31Q34 36 42 31" fill="none" stroke="${P.a}" stroke-width="2.5" stroke-linecap="round"/><rect x="31" y="40" width="4" height="11" fill="${P.ink}"/><path d="M20 56h28" stroke="${P.ink}" stroke-width="4" stroke-linecap="round"/><path d="M3 40Q3 35 9 35h6v5H3z" fill="#eadfc8" stroke="${P.g}" stroke-width="2"/><path d="M9 40v13M4 55h12" stroke="${P.ink}" stroke-width="3" stroke-linecap="round"/>`),
+  homebar: ic(`<rect x="11" y="5" width="42" height="54" rx="3" fill="${P.cr}" stroke="${P.g}" stroke-width="2.5"/><path d="M32 5v14" stroke="${P.g}" stroke-width="2"/><rect x="15" y="21" width="34" height="22" fill="#7a4a2b"/><rect x="15" y="21" width="34" height="4" fill="${P.y}"/><rect x="19" y="30" width="9" height="13" fill="${P.ink}"/><rect x="31" y="35" width="6" height="8" rx="1.5" fill="${P.sg}"/><rect x="31" y="46" width="19" height="10" rx="2" fill="${P.sd}" stroke="${P.a}" stroke-width="2"/><rect x="34" y="48.5" width="10" height="5" rx="1" fill="${P.ink}"/><path d="M26 46v10" stroke="${P.g}" stroke-width="2"/>`)
+});
+
 /* 기본 제공 — 등록하면 모든 수강생에게 */
 const BASE = [
   { art: 'textbook', t: '교과서', s: '이론 수업 교재', v: null },
@@ -1564,7 +1597,11 @@ const BASE = [
   { art: 'app', t: '전용 앱 무료 제공', s: '출결 · 시간표를 한곳에서', v: null },
   { art: 'desk', t: '개별 책상', s: '내 자리에서 집중해서', v: null },
   { art: 'stand', t: '독서대', s: '편한 자세로 공부해요', v: null },
-  { art: 'cbt', t: 'CBT 상시 활용', s: '실전 시험 대비 연습', v: null }
+  { art: 'cbt', t: 'CBT 상시 활용', s: '실전 시험 대비 연습', v: null },
+  /* 휴식 공간 — img: 사진, plan: 설치 도면, pos: 사진 중심(둥근 칸에 맞춰 자를 때) */
+  { art: 'kanu', t: '카누 바리스타 커피머신', s: '캡슐커피를 직접 내려 마셔요', v: null, img: 'img/benefit/coffee.jpg', plan: 'img/benefit/coffee_plan.jpg', pos: '50% 60%' },
+  { art: 'massage', t: '안마의자 휴식 공간', s: '쉬는 시간엔 편하게 쉬세요', v: null, img: 'img/benefit/chair.jpg', plan: 'img/benefit/chair_plan.jpg', pos: '65% 55%' },
+  { art: 'homebar', t: '홈바', s: '커피 · 간식을 즐기는 코너', v: null, img: 'img/benefit/bar.jpg', plan: 'img/benefit/bar_plan.jpg', pos: '30% 62%' }
 ];
 /* 선택 제공 — 이 중 PICK_N 가지를 골라서 */
 const PICK_N = 3;
@@ -1581,18 +1618,60 @@ const PICK = [
 const won = n => n >= 10000 ? (n % 10000 ? (n / 10000).toFixed(1) : String(n / 10000)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '만원' : n.toLocaleString('ko-KR') + '원';
 /* 금액(v)이 있으면 '약 ○○만원 상당', 없으면 badge 글자(예: '무료 제공')가 있을 때만 작은 뱃지, 둘 다 없으면 아무것도 안 보여요 */
 const chip = (b, showV) => showV !== false && b.v ? `<span class="v">약 <b>${won(b.v)}</b> 상당</span>` : b.badge ? `<span class="v tag">${b.badge}</span>` : '';
-const pic = b => b.img ? `<img src="${b.img}" alt="${b.t}">` : ART[b.art];
-const card = (b, showV) => `<li class="bn5-card"><div class="pic">${pic(b)}</div><div class="tx"><h5>${b.t}</h5>${b.s ? `<p>${b.s}</p>` : ''}</div>${chip(b, showV)}</li>`;
+/* 사진에 붙이는 '이미지 예시' 딱지 — 실제 학원 사진으로 바꾸면 false */
+const SAMPLE_TAG = true;
+/* 사진이 있는 항목(커피머신·안마의자·홈바)을 맨 앞에 */
+const ORD = [...BASE.filter(b => b.img), ...BASE.filter(b => !b.img)];
+const face = (b, i, tint) => b.img
+  ? `<div class="face photo" data-lb="${i}"><img src="${b.img}" alt="${b.t}" loading="lazy"${b.pos ? ` style="object-position:${b.pos}"` : ''}>${SAMPLE_TAG ? '<i class="stag">이미지 예시</i>' : ''}<span class="hint">크게 · 도면 보기</span></div>`
+  : `<div class="face t${tint % 5}"><span class="ico">${ART[b.art]}</span></div>`;
+const card = (b, i, pick) => `<li class="bn5-card">${pick ? '' : `<span class="no">${String(i + 1).padStart(2, '0')}</span>`}${face(b, i, i + (pick ? 2 : 0))}<div class="tx"><h5>${b.t}</h5>${b.s ? `<p>${b.s}</p>` : ''}${chip(b, !pick)}</div></li>`;
+const arrows = id => `<div class="bn5-arr" data-r="${id}"><button type="button" data-d="-1" aria-label="이전">‹</button><button type="button" data-d="1" aria-label="다음">›</button></div>`;
+
+/* ---- 동작: 화살표 · 마우스 끌기 · 진행 막대 · 사진/도면 크게 보기 (화면이 그려진 뒤 한 번만 연결) ---- */
+let lbEl = null;
+function openLB(b, tab) {
+  if (!lbEl) { lbEl = document.createElement('div'); lbEl.className = 'bn5-lb'; document.body.appendChild(lbEl);
+    lbEl.addEventListener('click', e => { if (e.target === lbEl || e.target.closest('.x')) lbEl.classList.remove('on'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lbEl.classList.remove('on'); }); }
+  let t = tab || 'img';
+  const draw = () => { lbEl.innerHTML = `<div class="in"><div class="tp"><h5>${b.t}</h5><button type="button" data-t="img" class="${t === 'img' ? 'on' : ''}">사진</button>${b.plan ? `<button type="button" data-t="plan" class="${t === 'plan' ? 'on' : ''}">도면</button>` : ''}<button type="button" class="x" aria-label="닫기">×</button></div><div class="im"><img src="${b[t]}" alt="${b.t}"></div></div>`;
+    lbEl.querySelectorAll('[data-t]').forEach(x => x.onclick = e => { e.stopPropagation(); t = x.dataset.t; draw(); }); };
+  draw(); lbEl.classList.add('on');
+}
+function setup() {
+  const rails = [...document.querySelectorAll('.bn5-rail')]; if (!rails.length || rails[0].dataset.ok) return;
+  rails.forEach(r => {
+    r.dataset.ok = 1;
+    const a = document.querySelectorAll(`.bn5-arr[data-r="${r.id}"] button`), prog = r.parentElement.querySelector('.bn5-prog i');
+    const upd = () => { const m = r.scrollWidth - r.clientWidth; a.forEach((x, k) => x.disabled = k ? r.scrollLeft > m - 4 : r.scrollLeft < 4);
+      if (prog) { const w = Math.min(1, r.clientWidth / r.scrollWidth); prog.style.width = (w * 100) + '%'; prog.style.marginLeft = (m > 0 ? (r.scrollLeft / m) * (1 - w) * 100 : 0) + '%'; } };
+    a.forEach(x => x.onclick = () => r.scrollBy({ left: +x.dataset.d * r.clientWidth * .8 }));
+    r.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd(); setTimeout(upd, 600);
+    let down = false, moved = false, sx = 0, sl = 0;      // PC: 마우스로 끌어서 넘기기
+    r.addEventListener('mousedown', e => { down = true; moved = false; sx = e.pageX; sl = r.scrollLeft; });
+    addEventListener('mouseup', () => { if (!down) return; down = false; r.style.scrollBehavior = ''; r.style.scrollSnapType = ''; setTimeout(() => moved = false, 0); });
+    addEventListener('mousemove', e => { if (!down) return; if (Math.abs(e.pageX - sx) > 5) { moved = true; r.style.scrollBehavior = 'auto'; r.style.scrollSnapType = 'none'; } if (moved) r.scrollLeft = sl - (e.pageX - sx); });
+    r.addEventListener('click', e => { const f = e.target.closest('[data-lb]'); if (f && !moved) openLB(ORD[+f.dataset.lb], 'img'); });
+  });
+}
+setTimeout(setup, 0); addEventListener('load', setup);
 
 return {
+  /* 시안 페이지(시안_혜택섹션/)가 같은 데이터를 쓰도록 내보냄 */
+  data: { ART, BASE, PICK, PICK_N, get PICK_VALUE() { return PICK_VALUE; }, won },
   html() {
     const known = BASE.every(b => b.v), total = BASE.reduce((a, b) => a + (b.v || 0), 0);
     const sum = known ? `<div class="bn5-sum"><small>기본 제공만 해도</small><strong>약 <b>${won(total)}</b> 상당</strong></div>` : '';
     const docs = `<div class="rv"><h3 class="sub-h" style="margin-top:50px">제출 서류</h3><ul class="bn5-docs" style="--n:${Math.max(1, DATA.docs.length)}">${DATA.docs.map((d, i) => `<li><em>${i + 1}</em><span>${d}</span></li>`).join('')}</ul></div>`;
     return docs + `<h3 class="sub-h rv">수강생 혜택<small>기본 제공 ${BASE.length}가지 + 선택 제공 ${PICK_N}가지</small></h3>
 <div class="bn5">
-  <div class="bn5-grp base rv"><div class="bn5-top"><div class="bn5-ttl"><span class="pill">기본 제공</span><h4>등록하면 <b>모든 수강생</b>에게 드려요</h4></div>${sum}</div><ul class="bn5-list" style="--n:4">${BASE.map(card).join('')}</ul></div>
-  <div class="bn5-grp pick rv"><div class="bn5-top"><div class="bn5-ttl"><span class="pill">선택 제공</span><h4>${PICK.length}가지 중 <b>마음에 드는 ${PICK_N}가지</b>를 골라 가세요</h4></div><div class="bn5-pk"><small>${PICK.length}가지 중</small><b>택 ${PICK_N}</b></div></div>${PICK_VALUE ? `<div class="bn5-sum pk"><small>${PICK_N}가지를 고르면</small><strong>약 <b>${won(PICK_VALUE)}</b> 상당</strong></div>` : ''}<ul class="bn5-list" style="--n:5">${PICK.map(b => card(b, false)).join('')}</ul></div>
+  <div class="bn5-blk rv"><div class="bn5-top"><div class="bn5-ttl"><span class="pill">기본 제공</span><h4>등록하면 <b>모든 수강생</b>에게 드려요</h4></div>${sum}${arrows('bn5r1')}</div>
+    <ul class="bn5-rail" id="bn5r1">${ORD.map((b, i) => card(b, i, false)).join('')}</ul><div class="bn5-prog"><i></i></div></div>
+  <div class="bn5-pickbox rv"><div class="bn5-top"><div class="bn5-ttl"><span class="pill">선택 제공</span><h4>${PICK.length}가지 중 <b>${PICK_N}가지</b>를 골라 가세요</h4></div><div class="bn5-pkw"><div class="bn5-pk"><small>${PICK.length}가지 중</small><b>택 ${PICK_N}</b></div>${arrows('bn5r2')}</div></div>
+    ${PICK_VALUE ? `<div class="bn5-sum pk"><small>${PICK_N}가지를 고르면</small><strong>약 <b>${won(PICK_VALUE)}</b> 상당</strong></div>` : ''}
+    <ul class="bn5-rail" id="bn5r2">${PICK.map((b, i) => card(b, i, true)).join('')}</ul></div>
+  <p class="bn5-note">※ 사진·도면은 이해를 돕기 위한 예시 이미지입니다.</p>
 </div>`;
   }
 };
@@ -1836,7 +1915,14 @@ DATA.intakes = [
     phases: [['이론', '2027-01-04', '2027-01-15'], ['현장실습', '2027-01-18', '2027-03-12'], ['이론', '2027-03-15', '2027-04-23'], ['현장실습', '2027-04-26', '2027-07-02'], ['이론', '2027-07-05', '2027-09-07']] },
   { key: 'night', name: '야간반', label: '1. 4 (월)', start: '2027. 1. 4', end: '2028. 3. 8', seats: 30, exam: '2028년 3월 둘째 주 토요일 (예정)',
     time: '<b>평일 이론 18:40 ~ 22:20</b><br>평일 현장실습 18:30 ~ 22:30<br>토요일 이론 13:00 ~ 20:50<br>토요일 현장실습 09:00 ~ 17:10',
-    phases: [['이론', '2027-01-04', '2027-05-29'], ['현장실습', '2027-06-01', '2027-12-30'], ['이론', '2028-01-03', '2028-03-08']] }
+    phases: [['이론', '2027-01-04', '2027-05-29'], ['현장실습', '2027-06-01', '2027-12-30'], ['이론', '2028-01-03', '2028-03-08']] },
+  /* 3월반(주 4일): '27.3.15 - 전자시간표 (주4일).xlsx' 기준 — 이론 월~목 09:30~16:50(표시는 20분 뺀 16:30), 현장실습 월~금 09:00~17:30,
+     총 205일 · 이론 740시간 + 실습 780시간. 메인(첫 화면·알약 기본 강조)은 1월 주간반 그대로, 이 반은 세 번째 탭·작은 알약.
+     alt = 주 4일반 안내 띠(1월 주간반 속성과 구분) · small = 알약을 작게 */
+  { key: 'mar', name: '주4일반', label: '3. 15 (월)', pill: '3월 15일', start: '2027. 3. 15', end: '2028. 2. 29', seats: 30, exam: '2028년 3월 둘째 주 토요일 (예정)', small: true,
+    alt: { kicker: '주 4일반 · 월~목', months: 11, unit: '개월 반 과정', path: '3월 개강 → 이듬해 2월 수료' },
+    time: '<b>이론 월~목 09:30 ~ 16:30</b><br>현장실습 월~금 09:00 ~ 17:30<small>이론은 주 4일(월·화·수·목), 현장실습 기간에는 금요일 포함 주 5일 · 3. 15(월)은 11:30 시작</small>',
+    phases: [['이론', '2027-03-15', '2027-06-17'], ['현장실습', '2027-06-21', '2027-11-17'], ['이론', '2027-11-22', '2028-02-29']] }
 ];
 /* 모집요강 제목 연도 + 탭 버튼의 '8개월 속성' 딱지 */
 { const g = S.guide; S.guide = (...a) => {
@@ -1851,7 +1937,8 @@ DATA.intakes = [
     const bar = i.phases.map(p => `<i class="${p[0] === '이론' ? 't' : 'p'}" style="flex:${span(p)}"></i>`).join('');
     const list = i.phases.map(p => `<li class="${p[0] === '이론' ? 't' : 'p'}"><b>${p[0]}</b><span>${f2(p[1], p[2])}</span></li>`).join('');
     const fast = i.fast ? `<div class="fastban"><span class="fk">${i.name} 속성과정</span><strong><i>${i.fast.months}</i>개월 완성</strong><span class="fp">${i.fast.path}</span></div>` : '';
-    return `${fast}<div class="datebig" data-numlit><span>${i.label}</span><small>${i.name} 개강</small></div><dl class="dtable"><div><dt>교육 기간</dt><dd><b>${i.start} ~ ${i.end}</b>${i.fast ? `<em class="fasttag">${i.fast.months}개월 속성</em>` : ''}</dd></div><div class="dsch"><dt>교육 일정</dt><dd><div class="sbar">${bar}</div><ul class="sph">${list}</ul></dd></div><div><dt>수업 시간</dt><dd class="dtm">${i.time}</dd></div><div><dt>모집 인원</dt><dd><b>${i.seats}명</b> · 접수중</dd></div><div><dt>국가시험</dt><dd><b>${i.exam}</b></dd></div><div><dt>등록 자격</dt><dd><b>고졸 이상 · 동등학력자</b> (고용지원센터 대상자 또는 일반 희망자)</dd></div></dl>`;
+    const alt = i.alt ? `<div class="fastban alt"><span class="fk">${i.alt.kicker}</span><strong><i>${i.alt.months}</i>${i.alt.unit}</strong><span class="fp">${i.alt.path}</span></div>` : '';
+    return `${fast}${alt}<div class="datebig" data-numlit><span>${i.label}</span><small>${i.name} 개강</small></div><dl class="dtable"><div><dt>교육 기간</dt><dd><b>${i.start} ~ ${i.end}</b>${i.fast ? `<em class="fasttag">${i.fast.months}개월 속성</em>` : ''}${i.alt ? `<em class="fasttag alt">주 4일 · 약 ${i.alt.months}개월 반</em>` : ''}</dd></div><div class="dsch"><dt>교육 일정</dt><dd><div class="sbar">${bar}</div><ul class="sph">${list}</ul></dd></div><div><dt>수업 시간</dt><dd class="dtm">${i.time}</dd></div><div><dt>모집 인원</dt><dd><b>${i.seats}명</b> · 접수중</dd></div><div><dt>국가시험</dt><dd><b>${i.exam}</b></dd></div><div><dt>등록 자격</dt><dd><b>고졸 이상 · 동등학력자</b> (고용지원센터 대상자 또는 일반 희망자)</dd></div></dl>`;
   };
 })();
 const mapSection = () => `<section class="sec chap" id="map" data-bgfx style="--tint:var(--pt-s)"><div class="w">${chead('09', 'CHAPTER 09 · LOCATION', '낙동대로 <b>436, 2층</b>')}
@@ -1960,11 +2047,12 @@ $$('[data-yr]').forEach(btn => btn.addEventListener('click', () => {
 (function () {
   const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2.2v2.6M12 19.2v2.6M2.2 12h2.6M19.2 12h2.6M5.1 5.1l1.8 1.8M17.1 17.1l1.8 1.8M18.9 5.1l-1.8 1.8M6.9 17.1l-1.8 1.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 019.4 3.5a8.6 8.6 0 1011.1 11.1z" fill="currentColor"/></svg>';
+  const CAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="currentColor"/><path d="M8 2.8v4M16 2.8v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3.5 10.2h17" stroke="#fff3d0" stroke-width="2"/></svg>';
   const box = document.createElement('nav');
   box.className = 'qk'; box.setAttribute('aria-label', '개강반 바로가기');
   box.innerHTML = DATA.intakes.map(i => {
     const p = i.start.split('.').map(s => s.trim()), day = `${+p[1]}월 ${+p[2]}일`;
-    return `<a href="#guide" class="k-${i.key}" data-go="${i.key}" aria-label="${day} ${i.name} 개강 안내로 이동"><i>${i.key === 'day' ? SUN : MOON}</i><span><b>${day}</b> ${i.name}</span><u>›</u>${i.fast ? `<em>${i.fast.months}개월 속성</em>` : ''}</a>`;
+    return `<a href="#guide" class="k-${i.key}${i.small ? ' sm' : ''}" data-go="${i.key}" aria-label="${day} ${i.name} 개강 안내로 이동"><i>${i.key === 'day' ? SUN : i.key === 'night' ? MOON : CAL}</i><span><b>${day}</b> ${i.name}</span><u>›</u>${i.fast ? `<em>${i.fast.months}개월 속성</em>` : ''}</a>`;
   }).join('');
   document.body.appendChild(box);
   /* Wix 처럼 긴 임베드(iframe) 안에서는 '화면 아래'가 임베드의 맨 아래가 되어 버튼이 안 보여요.
