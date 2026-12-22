@@ -729,7 +729,7 @@ mark{background:none;color:var(--pt);padding:0}
 .yrbtn:hover{background:#fff;color:var(--main)}
 .yrnote{margin-top:10px;font:500 13px/1.6 var(--sans);color:var(--muted)}
 
-/* 개강반 바로가기 (왼쪽 아래에 항상 떠 있는 알약 버튼) — PC 는 두 줄, 모바일은 한 줄 */
+/* 개강반 바로가기 — PC: 왼쪽 아래 알약 버튼 / 모바일: 맨 아래 달력 3장(아래쪽 끝의 모바일 스타일) */
 .qk{position:fixed;left:10px;bottom:calc(18px + var(--lift,0px));transition:bottom .2s ease-out;z-index:75;display:grid;gap:12px;justify-items:stretch;font-family:var(--sans);letter-spacing:-.03em;line-height:1.2}
 .qk a{position:relative;display:flex;align-items:center;gap:10px;height:68px;padding:0 18px 0 8px;border-radius:99px;background:#2f4a3a;color:#fff;font-size:17.5px;font-weight:800;white-space:nowrap;box-shadow:0 14px 28px -10px rgba(20,30,20,.75),inset 0 0 0 1.5px rgba(255,255,255,.25);transition:transform .25s cubic-bezier(.2,1.7,.4,1);-webkit-tap-highlight-color:transparent}
 .qk a:hover{transform:translateX(5px) scale(1.06)}
@@ -773,6 +773,12 @@ mark{background:none;color:var(--pt);padding:0}
 .pbox .row.tot{border-bottom:2px solid var(--main);margin-bottom:2px}
 .pbox .row.tot span{font-weight:800;color:var(--main-d)}
 .pbox .row.tot b{color:var(--main-d)}
+
+/* 휴대폰 Wix 임베드: 바깥 화면이 살짝 밀려도 맨 위 메뉴(카카오·전화)가 보이는 영역 맨 위(--vtop)에 붙어 있게 */
+
+
+/* 모바일 개강반 바로가기: 화면 아래 달력 모양 3장 (위 = 반 이름, 아래 = 개강 날짜) */
+
 
 /* ===== 수강생 혜택 (기본 제공 / 선택 제공) — benefit5.js 의 모양 ===== */
 /* 제출 서류: 가로 한 줄 */
@@ -1230,7 +1236,8 @@ const tutInit = () => {
 
 /* ===== 움직이는 그림 (차별점 · 수강생 혜택 공통) =====
    한 번 도는 데 4초. 프레임마다 위치를 곡선으로 계산해서 끊김 없이 부드럽게 움직여요.
-   멈출 때는 하던 동작을 끝까지 마치고 제자리로 돌아와요. (모션 줄이기 설정이면 움직이지 않음) */
+   멈출 때는 하던 동작을 끝까지 마치고 제자리로 돌아와요. 
+   폰의 '애니메이션 줄이기' 설정이 켜져 있어도 이 작은 그림들은 움직여요(원장님 요청). */
 const MOTION5 = (function () {
 const T2 = Math.PI * 2, sin = x => Math.sin(T2 * x), cos = x => Math.cos(T2 * x);
 const wave = x => (1 - cos(x)) / 2, bump = (x, k = 1) => Math.pow(Math.max(0, sin(x)), k);
@@ -1239,7 +1246,7 @@ const C = (el, t) => { if (!el) return; el.style.transformBox = 'fill-box'; el.s
 const V = (el, t, o) => { if (!el) return; el.style.transformBox = 'view-box'; el.style.transformOrigin = o || '0 0'; el.style.transform = t; };
 const draw = (el, u) => { if (!el) return; el.setAttribute('pathLength', '1'); el.style.strokeDasharray = '1'; el.style.strokeDashoffset = 1 - u; };
 const all = (r, s) => [...r.querySelectorAll(s)];
-const REDUCED = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* 작은 그림 움직임이라 모션 줄이기 설정과 상관없이 켭니다 */
 
 /* 켜기/끄기 — update(p): p는 0~1 한 바퀴, reset(): 원래 모습으로 */
 function runner(update, reset) {
@@ -1251,8 +1258,8 @@ function runner(update, reset) {
     last = n; update(e - n); raf = requestAnimationFrame(tick);
   };
   return {
-    start() { if (REDUCED()) return; want = true; if (on) return; on = true; t0 = performance.now(); last = 0; raf = requestAnimationFrame(tick); },
-    stop() { want = false; if (!on) return; if (REDUCED()) { on = false; cancelAnimationFrame(raf); reset(); } }
+    start() { want = true; if (on) return; on = true; t0 = performance.now(); last = 0; raf = requestAnimationFrame(tick); },
+    stop() { want = false; }
   };
 }
 function clearSvg(root) {
@@ -2060,7 +2067,7 @@ $$('[data-yr]').forEach(btn => btn.addEventListener('click', () => {
   box.className = 'qk'; box.setAttribute('aria-label', '개강반 바로가기');
   box.innerHTML = DATA.intakes.map(i => {
     const p = i.start.split('.').map(s => s.trim()), day = `${+p[1]}월 ${+p[2]}일`;
-    return `<a href="#guide" class="k-${i.key}${i.small ? ' sm' : ''}" data-go="${i.key}" aria-label="${day} ${i.name} 개강 안내로 이동"><i>${i.key === 'day' ? SUN : i.key === 'night' ? MOON : CAL}</i><span><b>${day}</b> ${i.name}</span><u>›</u>${i.fast ? `<em>${i.fast.months}개월 속성</em>` : ''}</a>`;
+    return `<a href="#guide" class="k-${i.key}${i.small ? ' sm' : ''}" data-go="${i.key}" aria-label="${day} ${i.name} 개강 안내로 이동"><i>${i.key === 'day' ? SUN : i.key === 'night' ? MOON : CAL}</i><span><b>${day}</b> <span class="nm">${i.name}</span></span><u>›</u>${i.fast ? `<em>${i.fast.months}개월 속성</em>` : ''}</a>`;
   }).join('');
   document.body.appendChild(box);
   /* Wix 처럼 긴 임베드(iframe) 안에서는 '화면 아래'가 임베드의 맨 아래가 되어 버튼이 안 보여요.
