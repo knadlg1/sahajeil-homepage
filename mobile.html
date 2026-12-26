@@ -2096,6 +2096,7 @@ DATA.plans26 = JSON.parse(JSON.stringify(DATA.plans));
 DATA.plans27 = JSON.parse(JSON.stringify(DATA.plans));
 DATA.plans27[0].support = '2,337,000원'; DATA.plans27[0].pay = '779,000원';
 DATA.plans27[1].support = '3,000,000원'; DATA.plans27[1].pay = '116,000원';
+DATA.plans27[1].extra.forEach(e => { if (e[0] === '구직수당') { e[1] = '월 65만원 × 6개월'; e[2] = '최대 390만원'; } });   /* 2027년 기준 */
 DATA.plans = DATA.plans27;
 DATA.planNote = { 27: '※ 고용24 2027년 1월 개강 과정 기준입니다. 12월 확정 전에는 일부 금액이 바뀔 수 있어요.', 26: '※ 2026년 12월 개강 과정 기준입니다.' };
 /* 지원 혜택 · 등록 절차 문구 정리 */
