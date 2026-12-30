@@ -1042,6 +1042,76 @@ mark{background:none;color:var(--pt);padding:0}
 @media (prefers-reduced-motion:reduce){.ro-stamp{animation:none!important;transform:rotate(-12deg)}}
 @media (max-width:350px){.rnw-open .ro-date b{font-size:92px}.rnw-open .ro-stamp.ro-stamp{right:16px;width:66px;height:66px}.rnw-open .ro-stamp.ro-stamp b{font-size:15px}}
 
+/* 추가등록 안내 (노란 바탕 + 빨간 날짜) */
+.latebar{display:flex;flex-direction:column;gap:2px;width:max-content;max-width:100%;margin:16px 0;padding:12px 22px;border:3px solid #c8381f;border-radius:16px;background:#ffd970;color:#241a00;font-family:var(--sans);letter-spacing:-.03em;line-height:1.3;text-align:left;box-shadow:0 14px 28px -14px rgba(120,30,10,.7);animation:latepulse 2s ease-in-out infinite}
+.latebar span{font-size:15px;font-weight:800}
+.latebar b{font-size:23px;font-weight:900}
+.latebar u{text-decoration:none;color:#c8381f}
+.latebar.on-dark{margin:18px auto 0;text-align:center}
+@keyframes latepulse{0%,100%{box-shadow:0 14px 28px -14px rgba(120,30,10,.7),0 0 0 0 rgba(200,56,31,.45)}50%{box-shadow:0 14px 28px -14px rgba(120,30,10,.7),0 0 0 9px rgba(200,56,31,0)}}
+.latechip{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:99px;background:#c8381f;color:#fff;font-style:normal;font-weight:800;white-space:nowrap}
+.tabs-h button .latetab{display:inline-block;margin-left:6px;padding:3px 9px;border-radius:99px;background:#ffd970;color:#8a1d0c;font:900 12px/1.3 var(--sans);font-style:normal;white-space:nowrap}
+.qk .qk-late{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 14px;border:3px solid #c8381f;border-radius:18px;background:#ffd970;color:#241a00;font-family:var(--sans);letter-spacing:-.03em;line-height:1.25;cursor:pointer;box-shadow:0 14px 28px -10px rgba(20,30,20,.75)}
+.qk .qk-late span{font-size:13px;font-weight:800}
+.qk .qk-late b{display:block;font-size:15px;font-weight:900;color:#a8200c;white-space:nowrap}
+.ro-late{display:flex;flex-direction:column;gap:1px;margin:14px 0 0;padding:9px 12px;border-radius:14px;background:#ffd970;color:#241a00;font-family:var(--sans);letter-spacing:-.03em;line-height:1.3;text-align:center}
+.ro-late span{font-size:14px;font-weight:800}
+.ro-late b{font-size:25px;font-weight:900;color:#b4240e}
+.ro-v3 .ro-late{background:#2f4a3a;color:#fff}.ro-v3 .ro-late b{color:#ffd970}
+
+  .latebar{width:100%;margin:12px 0;padding:10px 14px;text-align:center}
+  .latebar span{font-size:12.5px}.latebar b{font-size:19px}
+  .latechip{margin:4px 0 0;font-size:11px}
+  .tabs-h button .latetab{display:block;width:max-content;margin:3px auto 0;padding:2px 5px;font-size:9.5px}
+  .qk{flex-wrap:wrap;row-gap:30px}
+  .qk .qk-late{pointer-events:auto;flex:0 0 100%;max-width:326px;flex-direction:row;justify-content:center;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;border-width:2px}
+  .qk .qk-late span{font-size:12px}.qk .qk-late b{font-size:14px}
+  .ftr .ftr-note{padding-bottom:220px}
+  .ro-late{margin-top:10px;padding:8px 10px}.ro-late b{font-size:23px}
+
+@media (prefers-reduced-motion:reduce){.latebar{animation:none}}
+
+
+/* PC 첫 화면: 왼쪽은 바로가기 버튼에 가려서, 안내를 사진 오른쪽 위에 크게 */
+.latebar.on-photo{display:none}
+
+
+
+/* 후보 2: 빨간 띠 (?late=2) */
+.late-2 .latebar{width:100%;border:0;border-top:4px solid #ffd970;border-bottom:4px solid #ffd970;border-radius:0;background:#c8381f;color:#fff;text-align:center;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:14px}
+.late-2 .latebar u,.late-2 .latechip{color:#ffe27a}
+.late-2 .latebar span{padding:3px 12px;border-radius:99px;background:#fff;color:#a8200c}
+.late-2 .qk .qk-late{border:0;border-radius:6px;background:#c8381f;color:#fff;box-shadow:inset 0 3px 0 #ffd970,inset 0 -3px 0 #ffd970,0 14px 28px -10px rgba(20,30,20,.75)}
+.late-2 .qk .qk-late b{color:#ffe27a}
+.late-2 .tabs-h button .latetab{background:#c8381f;color:#fff}
+.late-2 .ro-late{margin-left:-28px;margin-right:-28px;border-radius:0;background:#c8381f;color:#fff}.late-2 .ro-late b{color:#ffe27a}
+/* 후보 3: 큰 날짜 쪽지 (?late=3) */
+.late-3 .latebar{align-items:center;text-align:center;border:2px dashed #2f4a3a;border-radius:8px;background:#fffdf7;color:#1f2a22;padding:14px 34px 16px;box-shadow:0 0 0 8px #fffdf7,0 18px 36px -12px rgba(0,0,0,.55);animation:none}
+.late-3 .latebar span{padding:3px 14px;border-radius:99px;background:#2f4a3a;color:#fff}
+.late-3 .latebar b{display:flex;flex-direction:column;align-items:center;font-size:18px;line-height:1.25}
+.late-3 .latebar u{font-size:46px;line-height:1.15}
+.late-3 .qk .qk-late{border:2px dashed #c8381f;border-radius:8px;background:#fffdf7;box-shadow:0 0 0 4px #fffdf7,0 14px 28px -10px rgba(20,30,20,.75)}
+.late-3 .tabs-h button .latetab{background:#fffdf7;box-shadow:inset 0 0 0 1.5px #c8381f}
+.late-3 .ro-late{border:2px dashed #2f4a3a;border-radius:8px;background:#fffdf7}
+
+
+  .late-2 .latebar.in-text{width:auto;align-self:stretch;margin-left:-16px;margin-right:-16px;max-width:none}
+  .late-2 .qk .qk-late{max-width:none;margin:0 -10px;border-radius:0}
+  .late-2 .ro-late{margin-left:-20px;margin-right:-20px}
+  .late-3 .latebar{width:calc(100% - 16px);margin:16px 8px}
+  .late-3 .latebar u{font-size:40px}
+
+.dtable .dlate dt,.dtable .dlate dd{color:#c8381f;font-weight:900}.dtable .dlate dd b{font-size:1.25em}
+
+/* 모바일: 빨간 띠가 화면 아래(달력 버튼 위)에 항상 떠 있음. 개강 안내 창에서도 아래에 고정 */
+.qsh-body .latebar{display:none}
+.latebar.in-sheet{flex:none;margin:0;padding:10px 8px;animation:none}
+
+  .late-2 .qk .qk-late{flex:0 0 calc(100% + 20px);margin:0 -10px;gap:12px;padding:11px 6px 10px}
+  .late-2 .qk .qk-late span{padding:3px 11px;border-radius:99px;background:#fff;color:#a8200c;font-size:12.5px;font-weight:900}
+  .late-2 .qk .qk-late b{font-size:18px}
+
+
 /* ===== 수강생 혜택 (기본 제공 / 선택 제공) — benefit5.js 의 모양 ===== */
 /* 제출 서류: 가로 한 줄 */
 .bn5-docs{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:14px}
@@ -2209,6 +2279,7 @@ DATA.plans.forEach(p => { p.extra = p.extra.filter(e => e[0] !== '수강 중 근
 DATA.intakes = [
   { key: 'day', name: '주간반', label: '1. 4 (월)', start: '2027. 1. 4', end: '2027. 9. 7', seats: 30, exam: '2027년 9월 둘째 주 토요일 (예정)',
     fast: { months: 8, path: '1월 개강 → 9월 수료' },
+    late: { until: '2027-01-15', text: '1월 15일' },   /* 개강 후 추가등록 마감일. 이 날이 지나면 안내가 저절로 사라짐 */
     time: '<b>평일 이론 09:30 ~ 17:20</b><br>현장실습 09:00 ~ 17:30<small>토요일 수업 일부 포함 · 1. 4(월)은 입학식·OT</small>',
     phases: [['이론', '2027-01-04', '2027-01-15'], ['현장실습', '2027-01-18', '2027-03-12'], ['이론', '2027-03-15', '2027-04-23'], ['현장실습', '2027-04-26', '2027-07-02'], ['이론', '2027-07-05', '2027-09-07']] },
   { key: 'night', name: '야간반', label: '2. 22 (월)', start: '2027. 2. 22', end: '2028. 3. 3', seats: 30, exam: '2028년 3월 둘째 주 토요일 (예정)',
@@ -2222,11 +2293,23 @@ DATA.intakes = [
     time: '<b>이론 월~목 09:30 ~ 16:30</b><br>현장실습 월~금 09:00 ~ 17:30<small>이론은 주 4일(월·화·수·목), 현장실습 기간에는 금요일 포함 주 5일 · 3. 15(월)은 11:30 시작</small>',
     phases: [['이론', '2027-03-15', '2027-06-17'], ['현장실습', '2027-06-21', '2027-11-17'], ['이론', '2027-11-22', '2028-02-29']] }
 ];
+/* 추가등록 안내: 팝업 · 첫 화면 · 바로가기 버튼 · 개강안내 · 마무리에 같이 씀 */
+/* 안내 디자인: 2번 빨간 띠로 결정. 다른 후보는 ?late=1 · ?late=3 으로만 보임 */
+document.documentElement.classList.add('late-' + (/[?&]late=([13])/.exec(location.search) || [0, 2])[1]);
+const LATE = (() => {
+  const i = DATA.intakes.find(x => x.late); if (!i) return null;
+  const n = new Date(), p = v => String(v).padStart(2, '0');
+  if (`${n.getFullYear()}-${p(n.getMonth() + 1)}-${p(n.getDate())}` > i.late.until) return null;
+  const s = i.start.split('.').map(v => +v.trim());
+  return { key: i.key, open: `${s[1]}월 ${s[2]}일 개강`, till: i.late.text };
+})();
+const lateBar = (cls = '') => LATE ? `<p class="latebar ${cls}"><span>${LATE.open}</span><b>추가등록 <u>${LATE.till}</u>까지 가능</b></p>` : '';
+{ const e = S.end; S.end = (...a) => e(...a).replace('<div class="cta-row">', () => lateBar('on-dark') + '<div class="cta-row">'); }
 /* 모집요강 제목 연도 + 탭 버튼의 '8개월 속성' 딱지 */
 { const g = S.guide; S.guide = (...a) => {
   let h = g(...a).replace('2026 <b>모집요강', '2027 <b>모집요강');
   DATA.intakes.forEach(i => { const cp = i.label.replace(/\s/g, ''), nm = i.key === 'mar' ? '<span class="pd">주4일반</span><span class="pm">주간반(주4일)</span>' : i.name;
-    h = h.replace(`data-tab="${i.key}">${i.name} · ${i.label} 개강</button>`, `data-tab="${i.key}"><span class="tn">${nm}</span><span class="ts"> · </span><span class="tl"><span class="pd">${i.label}</span><span class="pm">${cp}</span> 개강</span>${i.fast ? `<em class="fastbadge">⚡ ${i.fast.months}개월 속성</em>` : ''}</button>`); });
+    h = h.replace(`data-tab="${i.key}">${i.name} · ${i.label} 개강</button>`, `data-tab="${i.key}"><span class="tn">${nm}</span><span class="ts"> · </span><span class="tl"><span class="pd">${i.label}</span><span class="pm">${cp}</span> 개강</span>${i.fast ? `<em class="fastbadge">⚡ ${i.fast.months}개월 속성</em>` : ''}${LATE && i.key === LATE.key ? `<em class="latetab">추가등록 ~${+LATE.till.match(/\d+/)[0]}/${+LATE.till.match(/\d+일/)[0].slice(0,-1)}</em>` : ''}</button>`); });
   return h;
 }; }
 (function () {
@@ -2237,7 +2320,7 @@ DATA.intakes = [
     const list = i.phases.map(p => `<li class="${p[0] === '이론' ? 't' : 'p'}"><b>${p[0]}</b><span>${f2(p[1], p[2])}</span></li>`).join('');
     const fast = i.fast ? `<div class="fastban"><span class="fk">${i.name} 속성과정</span><strong><i>${i.fast.months}</i>개월 완성</strong><span class="fp">${i.fast.path}</span></div>` : '';
     const alt = i.alt ? `<div class="fastban alt"><span class="fk">${i.alt.kicker}</span><strong><i>${i.alt.months}</i>${i.alt.unit}</strong><span class="fp">${i.alt.path}</span></div>` : '';
-    return `${fast}${alt}<div class="datebig" data-numlit><span>${i.label}</span><small>${i.name} 개강</small></div><dl class="dtable"><div><dt>교육 기간</dt><dd><b>${i.start} ~ ${i.end}</b>${i.fast ? `<em class="fasttag">${i.fast.months}개월 속성</em>` : ''}${i.alt ? `<em class="fasttag alt">주 4일 · 약 ${i.alt.months}개월 반</em>` : ''}</dd></div><div class="dsch"><dt>교육 일정</dt><dd><div class="sbar">${bar}</div><ul class="sph">${list}</ul></dd></div><div><dt>수업 시간</dt><dd class="dtm">${i.time}</dd></div><div><dt>모집 인원</dt><dd><b>${i.seats}명</b> · 접수중</dd></div><div><dt>국가시험</dt><dd><b>${i.exam}</b></dd></div><div><dt>등록 자격</dt><dd><b>고졸 이상 · 동등학력자</b> (고용지원센터 대상자 또는 일반 희망자)</dd></div></dl>`;
+    return `${fast}${alt}<div class="datebig" data-numlit><span>${i.label}</span><small>${i.name} 개강</small></div>${LATE && i.key === LATE.key ? lateBar() : ''}<dl class="dtable">${LATE && i.key === LATE.key ? `<div class="dlate"><dt>추가등록</dt><dd><b>${LATE.till}까지 가능</b> (${LATE.open} 이후에도 등록할 수 있어요)</dd></div>` : ''}<div><dt>교육 기간</dt><dd><b>${i.start} ~ ${i.end}</b>${i.fast ? `<em class="fasttag">${i.fast.months}개월 속성</em>` : ''}${i.alt ? `<em class="fasttag alt">주 4일 · 약 ${i.alt.months}개월 반</em>` : ''}</dd></div><div class="dsch"><dt>교육 일정</dt><dd><div class="sbar">${bar}</div><ul class="sph">${list}</ul></dd></div><div><dt>수업 시간</dt><dd class="dtm">${i.time}</dd></div><div><dt>모집 인원</dt><dd><b>${i.seats}명</b> · 접수중${LATE && i.key === LATE.key ? ` <em class="latechip">추가등록 ${LATE.till}까지 가능</em>` : ''}</dd></div><div><dt>국가시험</dt><dd><b>${i.exam}</b></dd></div><div><dt>등록 자격</dt><dd><b>고졸 이상 · 동등학력자</b> (고용지원센터 대상자 또는 일반 희망자)</dd></div></dl>`;
   };
 })();
 const mapSection = () => `<section class="sec chap" id="map" data-bgfx style="--tint:var(--pt-s)"><div class="w">${chead('09', 'CHAPTER 09 · LOCATION', '낙동대로 <b>436, 2층</b>')}
@@ -2259,8 +2342,8 @@ ${S.hdr([['c01', '홈'], ['c02', '과정'], ['why', '차별점'], ['job', '취�
 <main id="top">
 <section class="poster" id="c01" data-gal>
   <div class="pl"><div class="eb rv">SAHA JEIL NURSING ACADEMY · CHAPTER 01</div><div class="no1 rv">01</div>
-    <div class="rv"><h1>새로운 공간,<span class="thin">새로운 시작.</span></h1><p class="lead">간호조무사 자격증을 준비하는 가장 편안한 공간.<br>인테리어를 새로 단장한 사하제일간호학원입니다.</p><div class="cta-row">${C.kakao('btn-lg')}${C.tel('btn-lg')}</div></div></div>
-  <div class="pr"><div data-bgslides></div><div class="hero-ctl"><span class="capc" data-cap></span><div class="dots" data-dots></div><button class="cbtn" data-prev>‹</button><button class="cbtn" data-next>›</button></div></div>
+    <div class="rv"><h1>새로운 공간,<span class="thin">새로운 시작.</span></h1><p class="lead">간호조무사 자격증을 준비하는 가장 편안한 공간.<br>인테리어를 새로 단장한 사하제일간호학원입니다.</p>${lateBar('in-text')}<div class="cta-row">${C.kakao('btn-lg')}${C.tel('btn-lg')}</div></div></div>
+  <div class="pr"><div data-bgslides></div>${lateBar('on-photo')}<div class="hero-ctl"><span class="capc" data-cap></span><div class="dots" data-dots></div><button class="cbtn" data-prev>‹</button><button class="cbtn" data-next>›</button></div></div>
 </section>
 ${S.story()}${S.tour('공간 <b>둘러보기</b>')}
 <section class="sec chap" id="c02"><div class="w">${chead('02', 'CHAPTER 02 · COURSE', '자격증까지 <b>이런 순서로</b>')}
@@ -2353,7 +2436,10 @@ $$('[data-yr]').forEach(btn => btn.addEventListener('click', () => {
     const p = i.start.split('.').map(s => s.trim()), day = `${+p[1]}월 ${+p[2]}일`;
     return `<a href="#guide" class="k-${i.key}${i.small ? ' sm' : ''}" data-go="${i.key}" aria-label="${day} ${i.name} 개강 안내로 이동"><i>${i.key === 'day' ? SUN : i.key === 'night' ? MOON : CAL}</i><span><b>${day}</b> <span class="nm">${i.name}</span></span><u>›</u>${i.fast ? `<em>${i.fast.months}개월 속성</em>` : ''}</a>`;
   }).join('');
+  if (LATE) box.insertAdjacentHTML('afterbegin', `<button type="button" class="qk-late" data-go="${LATE.key}"><span>${LATE.open}</span><b>추가등록 ${LATE.till}까지 가능</b></button>`);
   document.body.appendChild(box);
+  /* PC: 첫 화면의 큰 안내가 보일 때는 왼쪽 노란 버튼을 숨겨서 제목을 가리지 않게 */
+  { const hero = $('.latebar.on-photo'); if (hero && 'IntersectionObserver' in window) new IntersectionObserver(es => box.classList.toggle('at-hero', es[es.length - 1].isIntersecting)).observe(hero); }
   /* Wix 처럼 긴 임베드(iframe) 안에서는 '화면 아래'가 임베드의 맨 아래가 되어 버튼이 안 보여요.
      임베드 왼쪽에 보이지 않는 얇은 조각들을 깔고, 지금 방문자 화면에 보이는 조각을 확인해 버튼을 그 위치로 올림 */
   if (window.self !== window.top && 'IntersectionObserver' in window) {
@@ -2391,7 +2477,7 @@ $$('[data-yr]').forEach(btn => btn.addEventListener('click', () => {
       });
     }
     const i = DATA.intakes.find(x => x.key === key) || DATA.intakes[0];
-    sheet.innerHTML = `<div class="qsh-card" role="dialog" aria-modal="true" aria-label="${i.name} 개강 안내"><div class="qsh-top">${DATA.intakes.map(x => `<button type="button" data-k="${x.key}" class="${x === i ? 'on' : ''}">${x.name}</button>`).join('')}<button type="button" class="qsh-x" aria-label="닫기">×</button></div><div class="qsh-body">${S.dayTable(i)}</div><div class="qsh-cta">${C.kakao('', '1:1 상담')}${C.tel('')}</div></div>`;
+    sheet.innerHTML = `<div class="qsh-card" role="dialog" aria-modal="true" aria-label="${i.name} 개강 안내"><div class="qsh-top">${DATA.intakes.map(x => `<button type="button" data-k="${x.key}" class="${x === i ? 'on' : ''}">${x.name}</button>`).join('')}<button type="button" class="qsh-x" aria-label="닫기">×</button></div><div class="qsh-body">${S.dayTable(i)}</div>${lateBar('in-sheet')}<div class="qsh-cta">${C.kakao('', '1:1 상담')}${C.tel('')}</div></div>`;
     box.style.visibility = 'hidden';
   };
   /* 누르면 모집요강의 해당 반 탭을 열고 그 자리로 이동 */
@@ -2419,7 +2505,7 @@ $$('[data-yr]').forEach(btn => btn.addEventListener('click', () => {
   const el = document.createElement('div'); el.className = 'rnw' + (innerHeight > 1200 ? ' rnw-tall' : ''); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', '리뉴얼 안내');
   /* 옆에 함께 뜨는 주간반 개강 확정 팝업 */
   const day = DATA.intakes.find(i => i.key === 'day'), dp = day.start.split('.').map(v => v.trim());
-  const open = `<div class="rnw-card rnw-open ro-v${(/[?&]pop=([23])/.exec(location.search) || [0, 1])[1]}"><button type="button" class="rnw-x" aria-label="개강 확정 안내 닫기">×</button><div class="ro-stamp" aria-hidden="true"><b>개강<br>확정</b></div><div class="ro-kick">${dp[0]}년 주간반</div><p class="ro-date"><b>${+dp[1]}.${+dp[2]}</b><span>(월)</span></p><h2 class="ro-t">주간반 <em>확정 개강</em></h2>${day.fast ? `<p class="ro-fast">${day.fast.months}개월 속성과정</p>` : ''}<div class="rnw-cta"><button type="button" class="ro-go">개강 안내 보기</button><a class="rnw-kk" href="${DATA.kakao}" target="_blank" rel="noopener">${IC_KK}1:1 상담</a></div></div>`;
+  const open = `<div class="rnw-card rnw-open ro-v${(/[?&]pop=([23])/.exec(location.search) || [0, 1])[1]}"><button type="button" class="rnw-x" aria-label="개강 확정 안내 닫기">×</button><div class="ro-stamp" aria-hidden="true"><b>개강<br>확정</b></div><div class="ro-kick">${dp[0]}년 주간반</div><p class="ro-date"><b>${+dp[1]}.${+dp[2]}</b><span>(월)</span></p><h2 class="ro-t">주간반 <em>확정 개강</em></h2>${LATE ? `<p class="ro-late"><span>${LATE.open} · 추가등록</span><b>${LATE.till}까지 가능</b></p>` : ''}${day.fast ? `<p class="ro-fast">${day.fast.months}개월 속성과정</p>` : ''}<div class="rnw-cta"><button type="button" class="ro-go">개강 안내 보기</button><a class="rnw-kk" href="${DATA.kakao}" target="_blank" rel="noopener">${IC_KK}1:1 상담</a></div></div>`;
   el.innerHTML = `<canvas class="rnw-fx" aria-hidden="true"></canvas><div class="rnw-row"><div class="rnw-set"><div class="rnw-pair"><div class="rnw-card rnw-new"><button type="button" class="rnw-x" aria-label="닫기">×</button><div class="rnw-badge" aria-hidden="true"><b>NEW</b></div><div class="rnw-kick">SAHA JEIL NURSING ACADEMY</div><h2 class="rnw-t" aria-label="리뉴얼">${'RENEWAL'.split('').map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</h2><p class="rnw-s">사하제일간호학원<b>리뉴얼!</b></p><p class="rnw-d">새로운 공간, 새로운 시작<br>간호의 첫걸음을 함께해요</p><div class="rnw-cta"><button type="button" class="rnw-go">둘러보기</button><a class="rnw-kk" href="${DATA.kakao}" target="_blank" rel="noopener">${IC_KK}1:1 상담</a></div></div>${open}</div><div class="rnw-foot"><button type="button" class="rnw-hide">오늘 하루 보지 않기</button><button type="button" class="rnw-tour">둘러보기</button></div></div></div>`;
   document.body.appendChild(el);
   const cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
